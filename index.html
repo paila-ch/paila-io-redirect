@@ -2,14 +2,287 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Redirecting to paila.ch…</title>
-  <meta http-equiv="refresh" content="0; url=https://paila.ch/" />
-  <link rel="canonical" href="https://paila.ch/" />
-  <script>
-    window.location.replace("https://paila.ch/" + window.location.search + window.location.hash);
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PAILA — Pocket AI Live Assistant</title>
+  <meta name="description" content="PAILA is your Pocket AI Live Assistant. Always live, always loyal — an autonomous personal AI running on its own pocketable device." />
+  <link rel="canonical" href="https://paila.io/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://paila.io/" />
+  <meta property="og:title" content="PAILA — Pocket AI Live Assistant" />
+  <meta property="og:description" content="Always live. Always loyal. Right in your pocket." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PAILA — Pocket AI Live Assistant" />
+  <meta name="twitter:description" content="Always live. Always loyal. Right in your pocket." />
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --live: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(700px 460px at 85% 0%, rgba(52, 211, 153, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 48px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-ai {
+      background: linear-gradient(135deg, var(--accent), var(--live));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--live);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-left: 20px;
+      transition: color 0.15s ease;
+    }
+    nav a:hover { color: var(--text); }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .gradient {
+      background: linear-gradient(135deg, #ffffff 25%, var(--accent) 75%, var(--live));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(1.08rem, 2.2vw, 1.3rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 34px;
+    }
+
+    .lead strong { color: var(--text); font-weight: 600; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--live));
+      color: #06101c;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(148, 163, 184, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+    }
+
+    .card-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text); }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="https://paila.ch/">paila.ch</a>…</p>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>P<span class="logo-ai">AI</span>LA</span>
+      </a>
+      <nav>
+        <a href="https://github.com/paila-ch" rel="noopener">GitHub</a>
+        <a href="mailto:hello@paila.ch">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        Pocket AI Live Assistant · Built in Switzerland
+      </div>
+
+      <h1><span class="gradient">Always live.<br />Always loyal.</span></h1>
+
+      <p class="lead">
+        <strong>PAILA</strong> is a personal on-device AI assistant running on its own pocketable hardware.
+        Not a chat window you have to open — a real, always-on assistant that works strictly for you.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:hello@paila.ch?subject=PAILA%20Early%20Access">Get in touch</a>
+        <a class="btn btn-secondary" href="https://github.com/paila-ch" rel="noopener">Follow on GitHub</a>
+      </div>
+
+      <section class="grid" aria-label="Core principles">
+        <article class="card">
+          <div class="card-kicker">P · Pocket</div>
+          <h2>On-Device &amp; Edge-Ready</h2>
+          <p>Lives on your own dedicated pocket hardware with clean account boundaries and local-first architecture.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">L · Live</div>
+          <h2>24/7 Autonomous Action</h2>
+          <p>Always running in real time — coordinates messages, calendars, reminders, and workflows proactively.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">A · Loyal Assistant</div>
+          <h2>Strictly Yours</h2>
+          <p>Aligned exclusively with you. Your data, your rules, your identity — never someone else's ad platform.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 PAILA · Pocket AI Live Assistant · Switzerland</span>
+      <span><a href="https://paila.io">paila.io</a> &middot; <a href="mailto:hello@paila.ch">hello@paila.ch</a></span>
+    </footer>
+  </div>
 </body>
 </html>
