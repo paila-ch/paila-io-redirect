@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>PAILA einrichten — QR-Assistent für dein Zweithandy</title>
+  <meta name="description" content="Richte PAILA auf seinem eigenen Smartphone ein: QR-Code erstellen, scannen, fertig. Alles läuft lokal in deinem Browser – nichts verlässt dein Gerät." />
+  <link rel="canonical" href="https://paila.io/setup/" />
+  <link rel="alternate" hreflang="de" href="https://paila.io/setup/" />
+  <link rel="alternate" hreflang="en" href="https://paila.io/setup/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://paila.io/setup/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_CH" />
+  <meta property="og:url" content="https://paila.io/setup/" />
+  <meta property="og:title" content="PAILA einrichten — QR-Assistent" />
+  <meta property="og:description" content="Zweithandy zurücksetzen, QR-Code scannen, fertig. 100 % lokal im Browser." />
+  <meta name="twitter:card" content="summary" />
+
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: rgba(17, 29, 49, 0.76);
+      --surface-strong: rgba(20, 35, 60, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --control-border: #64748b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --live: #34d399;
+      --warm: #fbbf24;
+      --danger: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
+    html, body { min-height: 100%; }
+
+    body {
+      background:
+        radial-gradient(960px 540px at 12% -60px, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(760px 500px at 88% -20px, rgba(52, 211, 153, 0.15), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 40px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 750;
+      font-size: 1.28rem;
+      letter-spacing: 0.04em;
+    }
+    .logo-ai {
+      background: linear-gradient(135deg, var(--accent), var(--live));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--live);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.93rem; }
+    nav a:hover { color: var(--text); }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .lang-switch a { font-size: inherit; }
+    .lang-switch a[aria-current="true"] { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+    textarea:focus-visible, [role="tab"]:focus-visible, .dropzone:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a { color: var(--accent); }
+
+    main { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .gradient {
+      background: linear-gradient(135deg, #ffffff 22%, var(--accent) 70%, var(--live));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { font-size: clamp(1.02rem, 2vw, 1.18rem); color: var(--muted); max-width: 740px; }
+    .lead strong { color: var(--text); }
+
+    .privacy {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      background: rgba(52, 211, 153, 0.08);
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 740px;
+    }
+    .privacy strong { color: var(--live); }
+
+    .card {
+      padding: 23px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      min-width: 0;
+    }
+    .card-highlight { border-color: var(--border-strong); background: var(--surface-strong); }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--live);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.015em; margin-bottom: 8px; font-weight: 750; }
+    h3 { font-size: 1.05rem; margin-bottom: 6px; font-weight: 700; }
+    .intro { color: var(--muted); max-width: 740px; margin-bottom: 20px; font-size: 0.97rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    /* Tabs */
+    .tablist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(8, 17, 31, 0.6);
+    }
+    [role="tab"] {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    [role="tab"] .tab-title { font-weight: 700; font-size: 0.98rem; color: inherit; }
+    [role="tab"] .tab-sub { font-size: 0.83rem; }
+    [role="tab"]:hover { color: var(--text); }
+    [role="tab"][aria-selected="true"] {
+      background: var(--surface-strong);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: 2px;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--live);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    [role="tabpanel"] { display: flex; flex-direction: column; gap: 22px; }
+    [role="tabpanel"][hidden] { display: none; }
+
+    /* Form */
+    .step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .step-num {
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--live));
+      color: #06101c;
+      font-weight: 800;
+    }
+    .step-head h2 { margin: 0; }
+
+    fieldset { border: 0; min-width: 0; }
+    legend {
+      float: left;
+      width: 100%;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    legend + * { clear: both; }
+    .group + .group { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label, .label { font-weight: 600; font-size: 0.92rem; }
+    .hint { color: var(--muted); font-size: 0.84rem; }
+    .optional { color: var(--muted); font-weight: 500; font-size: 0.84rem; }
+
+    input[type="text"], input[type="url"], input[type="password"], select, textarea {
+      width: 100%;
+      min-width: 0;
+      font: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: rgba(8, 17, 31, 0.78);
+      border: 1px solid var(--control-border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    select { appearance: auto; }
+    input:disabled { opacity: 0.55; cursor: not-allowed; }
+    input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; }
+
+    .check { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.93rem; cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--live); flex-shrink: 0; }
+
+    .pw-row { display: flex; gap: 8px; }
+    .pw-row input { flex: 1; }
+
+    .field-error { color: var(--danger); font-size: 0.85rem; font-weight: 600; }
+    .field-error[hidden] { display: none; }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--control-border);
+      background: rgba(8, 17, 31, 0.5);
+      cursor: pointer;
+    }
+    .dropzone.is-over { border-color: var(--live); background: rgba(52, 211, 153, 0.08); }
+    .dropzone input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .dropzone strong { font-size: 0.95rem; }
+    .file-status { font-size: 0.86rem; color: var(--muted); overflow-wrap: anywhere; }
+    .file-status.ok { color: var(--live); }
+    .file-status.bad { color: var(--danger); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 650;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { border-color: rgba(148, 163, 184, 0.45); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--live)); color: #06101c; border-color: transparent; }
+    .btn-small { padding: 8px 12px; font-size: 0.86rem; border-radius: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+
+    /* Output */
+    .output { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .qr-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .qr-box.is-empty {
+      background: rgba(8, 17, 31, 0.6);
+      border: 1.5px dashed var(--control-border);
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .qr-box.is-empty ul { text-align: left; margin-top: 8px; padding-left: 1.1em; color: var(--warm); }
+    .qr-meta { margin-top: 10px; font-size: 0.84rem; color: var(--muted); }
+    .warn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.08);
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    .warn strong { color: var(--warm); }
+    .warn[hidden] { display: none; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre {
+      background: rgba(4, 10, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 380px;
+      overflow: auto;
+    }
+    code { font-size: 0.88em; overflow-wrap: anywhere; }
+    p code, li code { background: rgba(4, 10, 20, 0.7); padding: 1px 5px; border-radius: 5px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 12px; }
+    .status { font-size: 0.86rem; color: var(--live); min-height: 1.3em; }
+
+    /* Guides */
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+    .steps.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps > li {
+      counter-increment: step;
+      position: relative;
+      padding: 52px 18px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(8, 17, 31, 0.62);
+      min-width: 0;
+    }
+    .steps > li::before {
+      content: counter(step);
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #06101c;
+      background: linear-gradient(135deg, var(--accent), var(--live));
+    }
+    .steps h3 { overflow-wrap: break-word; hyphens: auto; }
+    .steps p { color: var(--muted); font-size: 0.9rem; }
+    .cmd { margin-top: 10px; }
+    .cmd pre { max-height: none; font-size: 0.8rem; }
+    .cmd .row { margin-top: 8px; }
+    .note { color: var(--muted); font-size: 0.86rem; margin-top: 8px; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .output { grid-template-columns: 1fr; }
+      .output .qr-col { max-width: 360px; width: 100%; margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 16px 44px; }
+      .fields, .steps, .steps.two, .tablist { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      header { padding-bottom: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+      .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/" data-href-de="/" data-href-en="/en/">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>P<span class="logo-ai">AI</span>LA</span>
+      </a>
+      <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:navLabel">
+        <a href="/" data-href-de="/" data-href-en="/en/" data-i18n="navHome">Startseite</a>
+        <a href="/#so-funktionierts" data-href-de="/#so-funktionierts" data-href-en="/en/#how-it-works" data-i18n="navHow">So funktioniert’s</a>
+        <a href="https://github.com/paila-ch/paila" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@paila.io" data-i18n="navContact">Kontakt</a>
+        <span class="lang-switch" role="group" aria-label="Sprache" data-i18n-attr="aria-label:langLabel">
+          <a href="/setup/" data-set-lang="de" lang="de" hreflang="de" aria-current="true">DE</a>
+          <span aria-hidden="true">/</span>
+          <a href="/setup/?lang=en" data-set-lang="en" lang="en" hreflang="en">EN</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="page-title">
+        <div class="pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="pill">Persönlicher Telefon-Begleiter · Einrichtung</span>
+        </div>
+        <h1 id="page-title"><span class="gradient" data-i18n="h1">PAILA einrichten – in wenigen Minuten</span></h1>
+        <p class="lead" data-i18n="lead">
+          PAILA bekommt sein <strong>eigenes Zweithandy</strong>. Hier erstellst du den QR-Code, mit dem sich das Gerät
+          selbst einrichtet – oder du installierst PAILA auf einem Gerät, das du schon hast.
+        </p>
+        <p class="privacy">
+          <span aria-hidden="true">🔒</span>
+          <span data-i18n="privacy"><strong>100 % lokal in deinem Browser.</strong> WLAN-Passwort, Namen und Kontakte verlassen dein Gerät nie – keine Server, keine Cookies, kein Tracking. Nichts wird gespeichert.</span>
+        </p>
+        <noscript>
+          <p class="warn"><strong>JavaScript ist aus.</strong> Für den QR-Code braucht es JavaScript – es läuft ausschliesslich lokal. / The QR code needs JavaScript, which runs locally only.</p>
+        </noscript>
+      </section>
+
+      <div class="tablist" role="tablist" aria-label="Einrichtungsweg wählen" data-i18n-attr="aria-label:tablistLabel">
+        <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="true">
+          <span class="tab-title"><span data-i18n="tabNewTitle">Neues / zurückgesetztes Smartphone</span><span class="tag" data-i18n="tabNewTag">Empfohlen</span></span>
+          <span class="tab-sub" data-i18n="tabNewSub">Einrichtung per QR-Scan – PAILA übernimmt das ganze Gerät</span>
+        </button>
+        <button type="button" role="tab" id="tab-existing" aria-controls="panel-existing" aria-selected="false" tabindex="-1">
+          <span class="tab-title" data-i18n="tabExTitle">Bestehendes Zweitgerät ohne Zurücksetzen</span>
+          <span class="tab-sub" data-i18n="tabExSub">z. B. Boox-Reader oder Testgerät – App direkt installieren</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: QR provisioning -->
+      <section role="tabpanel" id="panel-new" aria-labelledby="tab-new">
+        <form id="setup-form" class="card" novalidate autocomplete="off">
+          <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2 data-i18n="s1Title">Deine Angaben</h2></div>
+          <p class="intro" data-i18n="s1Intro">Nur Link und Prüfsumme der App sind Pflicht. Alles andere ist freiwillig und lässt sich später in der PAILA-App ändern.</p>
+
+          <fieldset class="group">
+            <legend data-i18n="gPersonal">Über dich</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="ownerName"><span data-i18n="ownerLabel">Wie soll PAILA dich nennen?</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+                <input type="text" id="ownerName" name="ownerName" maxlength="60" placeholder="z. B. Stephan" data-i18n-attr="placeholder:ownerPh" />
+              </div>
+              <div class="field">
+                <label for="locale" data-i18n="localeLabel">Sprache auf dem Gerät</label>
+                <select id="locale" name="locale">
+                  <option value="de_CH" data-i18n="localeDe">Deutsch (Schweiz)</option>
+                  <option value="en_US" data-i18n="localeEn">Englisch (USA)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="timeZone" data-i18n="tzLabel">Zeitzone</label>
+                <input type="text" id="timeZone" name="timeZone" value="Europe/Zurich" list="tz-list" spellcheck="false" aria-describedby="err-timeZone" />
+                <datalist id="tz-list">
+                  <option value="Europe/Zurich"></option>
+                  <option value="Europe/Berlin"></option>
+                  <option value="Europe/Vienna"></option>
+                  <option value="Europe/London"></option>
+                  <option value="America/New_York"></option>
+                  <option value="UTC"></option>
+                </datalist>
+                <p class="field-error" id="err-timeZone" hidden></p>
+              </div>
+              <div class="field full">
+                <label for="recipients"><span data-i18n="recLabel">Vertraute Kontakte</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+                <textarea id="recipients" name="recipients" rows="2" spellcheck="false" placeholder="+41 79 123 45 67, +41 79 000 11 22" aria-describedby="rec-hint"></textarea>
+                <p class="hint" id="rec-hint" data-i18n="recHint">Telefonnummern, denen PAILA ohne Rückfrage antworten darf – getrennt durch Komma oder neue Zeile.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend data-i18n="gWifi">WLAN für die Einrichtung</legend>
+            <label class="check"><input type="checkbox" id="wifiEnabled" name="wifiEnabled" aria-controls="wifi-fields" /> <span data-i18n="wifiToggle">WLAN-Zugang mitgeben (empfohlen, wenn das Gerät keine SIM-Daten hat)</span></label>
+            <div class="fields" id="wifi-fields" hidden style="margin-top: 14px;">
+              <div class="field">
+                <label for="wifiSsid" data-i18n="ssidLabel">WLAN-Name (SSID)</label>
+                <input type="text" id="wifiSsid" name="wifiSsid" maxlength="32" spellcheck="false" aria-describedby="err-wifiSsid" />
+                <p class="field-error" id="err-wifiSsid" hidden></p>
+              </div>
+              <div class="field">
+                <label for="wifiSecurity" data-i18n="secLabel">Sicherheit</label>
+                <select id="wifiSecurity" name="wifiSecurity">
+                  <option value="WPA">WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="NONE" data-i18n="secNone">Offen (ohne Passwort)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wifiPassword" data-i18n="pwLabel">WLAN-Passwort</label>
+                <div class="pw-row">
+                  <input type="password" id="wifiPassword" name="wifiPassword" autocomplete="new-password" spellcheck="false" aria-describedby="err-wifiPassword" />
+                  <button type="button" class="btn btn-small" id="pw-reveal" aria-pressed="false" aria-controls="wifiPassword">Zeigen</button>
+                </div>
+                <p class="field-error" id="err-wifiPassword" hidden></p>
+              </div>
+              <div class="field" style="justify-content: flex-end;">
+                <label class="check"><input type="checkbox" id="wifiHidden" name="wifiHidden" /> <span data-i18n="hiddenLabel">Verstecktes WLAN</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend data-i18n="gApp">PAILA-App</legend>
+            <div class="fields">
+              <div class="field full">
+                <label for="apkUrl" data-i18n="urlLabel">Download-Link der App (https://)</label>
+                <input type="url" id="apkUrl" name="apkUrl" class="mono" spellcheck="false" inputmode="url" aria-describedby="url-hint err-apkUrl" />
+                <p class="hint" id="url-hint"><span data-i18n="urlHint">Das neue Gerät lädt die App direkt von hier. Lade dieselbe Datei auch selbst herunter, um unten die Prüfsumme zu berechnen:</span>
+                  <a id="apk-download" href="https://github.com/paila-ch/paila/releases/latest/download/app-debug.apk" rel="noopener noreferrer" data-i18n="urlDownload">APK herunterladen</a></p>
+                <p class="field-error" id="err-apkUrl" hidden></p>
+              </div>
+              <div class="field full">
+                <span class="label" data-i18n="dropLabel">APK-Datei prüfen</span>
+                <label class="dropzone" id="dropzone" for="apkFile">
+                  <input type="file" id="apkFile" name="apkFile" accept=".apk,application/vnd.android.package-archive" aria-describedby="file-status" />
+                  <strong data-i18n="dropTitle">APK hierher ziehen oder tippen, um sie auszuwählen</strong>
+                  <span class="hint" data-i18n="dropHint">Die SHA-256-Prüfsumme wird lokal berechnet – die Datei wird nirgends hochgeladen.</span>
+                </label>
+                <p class="file-status" id="file-status" role="status" aria-live="polite"></p>
+              </div>
+              <div class="field full">
+                <label for="checksum" data-i18n="sumLabel">Prüfsumme (SHA-256, Base64URL, 43 Zeichen)</label>
+                <input type="text" id="checksum" name="checksum" class="mono" maxlength="64" spellcheck="false" autocapitalize="off" aria-describedby="sum-hint err-checksum" />
+                <p class="hint" id="sum-hint" data-i18n="sumHint">Wird automatisch ausgefüllt, wenn du oben die APK prüfst. Android installiert die App nur, wenn die Prüfsumme genau passt.</p>
+                <p class="field-error" id="err-checksum" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" data-i18n="generate">QR-Code erstellen</button>
+            <span class="hint" data-i18n="liveHint">Der QR-Code aktualisiert sich automatisch, sobald alles passt.</span>
+          </div>
+        </form>
+
+        <section class="card card-highlight" aria-labelledby="s2-title">
+          <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2 id="s2-title" tabindex="-1" data-i18n="s2Title">Dein QR-Code</h2></div>
+          <div class="output">
+            <div class="qr-col">
+              <div class="qr-box is-empty" id="qr-box" aria-live="polite"></div>
+              <p class="qr-meta" id="qr-meta"></p>
+              <div class="row">
+                <button type="button" class="btn btn-small" id="download-svg" disabled data-i18n="downloadSvg">Als SVG speichern</button>
+              </div>
+            </div>
+            <div class="json-col">
+              <p class="warn" id="secret-warn" hidden data-i18n="secretWarn"><strong>Achtung:</strong> Der QR-Code enthält dein WLAN-Passwort im Klartext. Zeig ihn nur dem PAILA-Gerät und teile keine Screenshots davon.</p>
+              <h3 data-i18n="jsonTitle">Inhalt des QR-Codes (JSON)</h3>
+              <pre id="json-preview" tabindex="0" aria-label="JSON-Vorschau" data-i18n-attr="aria-label:jsonLabel">–</pre>
+              <div class="row">
+                <button type="button" class="btn btn-small" id="copy-json" disabled data-i18n="copyJson">JSON kopieren</button>
+                <label class="check" id="reveal-wrap" hidden><input type="checkbox" id="reveal-secrets" /> <span data-i18n="revealPw">WLAN-Passwort in der Vorschau zeigen</span></label>
+                <span class="status" id="json-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="s3-title">
+          <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2 id="s3-title" data-i18n="s3Title">So geht’s auf dem Zweithandy</h2></div>
+          <ol class="steps">
+            <li><h3 data-i18n="g1Title">Dediziertes Zweithandy zurücksetzen</h3>
+              <p data-i18n="g1Text">Nimm ein Android-Gerät (ab Android 10), das nur für PAILA da ist, und setze es auf Werkseinstellungen zurück.</p></li>
+            <li><h3 data-i18n="g2Title">Auf dem Willkommens&shy;bildschirm 6× schnell tippen</h3>
+              <p data-i18n="g2Text">Tippe sechsmal kurz hintereinander auf dieselbe freie Stelle. Der QR-Scanner öffnet sich – manchmal will Android zuerst ins WLAN.</p></li>
+            <li><h3 data-i18n="g3Title">Diesen QR-Code scannen</h3>
+              <p data-i18n="g3Text">Halte die Kamera auf den Code oben. Das Gerät lädt die PAILA-App und prüft die Prüfsumme.</p></li>
+            <li><h3 data-i18n="g4Title">Im PAILA Willkommens-Assistenten auf dem Gerät fertigstellen</h3>
+              <p data-i18n="g4Text">Bestätige, dass PAILA das Gerät verwalten darf, und folge dem Assistenten bis zum grünen Live-Status.</p></li>
+          </ol>
+          <p class="note" data-i18n="afterNote">Danach installierst du das PAILA-Gehirn in Termux – genau wie im zweiten Tab unter Schritt 3 beschrieben.</p>
+        </section>
+      </section>
+
+      <!-- Tab 2: existing device -->
+      <section role="tabpanel" id="panel-existing" aria-labelledby="tab-existing" hidden>
+        <div class="card">
+          <h2 data-i18n="exTitle">Ein Gerät, das du schon hast – ohne Zurücksetzen</h2>
+          <p class="intro" data-i18n="exIntro">Du hast bereits ein Zweitgerät, zum Beispiel einen Boox-Reader oder ein Testhandy, und willst nichts löschen? Kein Problem: Du installierst PAILA direkt und gibst die Berechtigungen selbst frei.</p>
+          <ol class="steps two">
+            <li><h3 data-i18n="e1Title">PAILA-App installieren</h3>
+              <p data-i18n="e1Text">Öffne auf dem Zweitgerät den Download-Link und installiere die APK. Erlaube dafür einmalig «Unbekannte Apps installieren» für den Browser oder Dateimanager.</p>
+              <p class="note"><a href="https://github.com/paila-ch/paila/releases/latest/download/app-debug.apk" rel="noopener noreferrer" data-i18n="urlDownload">APK herunterladen</a></p></li>
+            <li><h3><span data-i18n="e2Title">PAILA als Geräte-Inhaber festlegen</span> <span class="optional" data-i18n="optional">(optional)</span></h3>
+              <p data-i18n="e2Text">Für Profis mit ADB am Computer. Das klappt nur, wenn auf dem Gerät <strong>kein Konto</strong> angemeldet ist. Prüfe zuerst, ob <code>Accounts: 0</code> erscheint:</p>
+              <div class="cmd">
+                <pre id="cmd-accounts">adb shell dumpsys account | grep "Accounts:"</pre>
+                <div class="row"><button type="button" class="btn btn-small" data-copy="cmd-accounts" data-i18n="copy">Kopieren</button></div>
+              </div>
+              <div class="cmd">
+                <pre id="cmd-dpm">adb shell dpm set-device-owner io.paila.bridge/io.paila.bridge.admin.PailaDeviceAdminReceiver</pre>
+                <div class="row"><button type="button" class="btn btn-small" data-copy="cmd-dpm" data-i18n="copy">Kopieren</button></div>
+              </div>
+              <p class="note" data-i18n="e2Note">Ohne diesen Schritt läuft PAILA trotzdem – du bestätigst die Berechtigungen dann einfach selbst in der App.</p></li>
+            <li><h3 data-i18n="e3Title">PAILA-Gehirn in Termux installieren</h3>
+              <p data-i18n="e3Text">Installiere <a href="https://f-droid.org/packages/com.termux/" rel="noopener noreferrer">Termux von F-Droid</a>, öffne es und füge diese Zeile ein:</p>
+              <div class="cmd">
+                <pre id="cmd-termux">pkg install -y git nodejs-lts &amp;&amp; git clone https://github.com/paila-ch/paila.git ~/paila &amp;&amp; bash ~/paila/brain/scripts/install-termux.sh</pre>
+                <div class="row"><button type="button" class="btn btn-small" data-copy="cmd-termux" data-i18n="copy">Kopieren</button></div>
+              </div></li>
+            <li><h3 data-i18n="e4Title">Verbinden und loslegen</h3>
+              <p data-i18n="e4Text">Kopiere den Bridge-Token aus der PAILA-App nach <code>~/.paila/paila.env</code> (Zeile <code>PAILA_BRIDGE_TOKEN=</code>) und starte das Gehirn:</p>
+              <div class="cmd">
+                <pre id="cmd-run">~/paila/brain/scripts/run-brain.sh --daemon</pre>
+                <div class="row"><button type="button" class="btn btn-small" data-copy="cmd-run" data-i18n="copy">Kopieren</button></div>
+              </div></li>
+          </ol>
+          <p class="status" id="cmd-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span data-i18n="footer">&copy; 2026 PAILA · Persönlicher Alltags-Intelligenz-Live-Assistent · Mit Freude entwickelt in der Schweiz</span>
+      <span><a href="/" data-href-de="/" data-href-en="/en/">paila.io</a> &middot; <a href="mailto:hello@paila.io">hello@paila.io</a></span>
+    </footer>
+  </div>
+
+  <script id="paila-setup-lib">
+/* PAILA setup library — QR Code encoder (byte mode, versions 1–40, ECC L/M/Q/H)
+   and Android Enterprise provisioning payload builder. Zero dependencies, no network. */
+(function (root) {
+  'use strict';
+
+  // ---------- QR Code encoder (ISO/IEC 18004, byte mode) ----------
+  var PailaQR = (function () {
+    var ECL = {
+      L: { name: 'L', ord: 0, fmt: 1 },
+      M: { name: 'M', ord: 1, fmt: 0 },
+      Q: { name: 'Q', ord: 2, fmt: 3 },
+      H: { name: 'H', ord: 3, fmt: 2 }
+    };
+    // Index [ecl.ord][version]; version 0 unused.
+    var ECC_PER_BLOCK = [
+      [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+      [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+      [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+      [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+    ];
+    var NUM_BLOCKS = [
+      [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+      [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+      [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+      [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+    ];
+
+    function rawDataModules(v) {
+      var n = (16 * v + 128) * v + 64;
+      if (v >= 2) {
+        var align = Math.floor(v / 7) + 2;
+        n -= (25 * align - 10) * align - 55;
+        if (v >= 7) n -= 36;
+      }
+      return n;
+    }
+    function dataCodewords(v, ecl) {
+      return (rawDataModules(v) >>> 3) - ECC_PER_BLOCK[ecl.ord][v] * NUM_BLOCKS[ecl.ord][v];
+    }
+    function byteCapacity(v, ecl) {
+      return Math.floor((dataCodewords(v, ecl) * 8 - 4 - (v < 10 ? 8 : 16)) / 8);
+    }
+    function alignmentPositions(v) {
+      if (v === 1) return [];
+      var count = Math.floor(v / 7) + 2;
+      var step = Math.floor((v * 8 + count * 3 + 5) / (count * 4 - 4)) * 2;
+      var out = [6];
+      for (var pos = v * 4 + 10; out.length < count; pos -= step) out.splice(1, 0, pos);
+      return out;
+    }
+
+    // Reed–Solomon over GF(2^8), primitive polynomial 0x11D.
+    function gfMul(x, y) {
+      var z = 0;
+      for (var i = 7; i >= 0; i--) {
+        z = (z << 1) ^ ((z >>> 7) * 0x11D);
+        z ^= ((y >>> i) & 1) * x;
+      }
+      return z;
+    }
+    function rsDivisor(degree) {
+      var r = [];
+      for (var i = 0; i < degree - 1; i++) r.push(0);
+      r.push(1);
+      var root = 1;
+      for (i = 0; i < degree; i++) {
+        for (var j = 0; j < r.length; j++) {
+          r[j] = gfMul(r[j], root);
+          if (j + 1 < r.length) r[j] ^= r[j + 1];
+        }
+        root = gfMul(root, 0x02);
+      }
+      return r;
+    }
+    function rsRemainder(data, divisor) {
+      var r = divisor.map(function () { return 0; });
+      data.forEach(function (b) {
+        var factor = b ^ r.shift();
+        r.push(0);
+        divisor.forEach(function (coef, i) { r[i] ^= gfMul(coef, factor); });
+      });
+      return r;
+    }
+
+    function interleave(data, v, ecl) {
+      var numBlocks = NUM_BLOCKS[ecl.ord][v];
+      var eccLen = ECC_PER_BLOCK[ecl.ord][v];
+      var raw = rawDataModules(v) >>> 3;
+      var numShort = numBlocks - raw % numBlocks;
+      var shortLen = Math.floor(raw / numBlocks);
+      var div = rsDivisor(eccLen);
+      var blocks = [];
+      for (var i = 0, k = 0; i < numBlocks; i++) {
+        var dat = data.slice(k, k + shortLen - eccLen + (i < numShort ? 0 : 1));
+        k += dat.length;
+        var ecc = rsRemainder(dat, div);
+        if (i < numShort) dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      var out = [];
+      for (i = 0; i < blocks[0].length; i++) {
+        for (var j = 0; j < blocks.length; j++) {
+          if (i !== shortLen - eccLen || j >= numShort) out.push(blocks[j][i]);
+        }
+      }
+      return out;
+    }
+
+    var MASKS = [
+      function (x, y) { return (x + y) % 2 === 0; },
+      function (x, y) { return y % 2 === 0; },
+      function (x) { return x % 3 === 0; },
+      function (x, y) { return (x + y) % 3 === 0; },
+      function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; },
+      function (x, y) { return (x * y) % 2 + (x * y) % 3 === 0; },
+      function (x, y) { return ((x * y) % 2 + (x * y) % 3) % 2 === 0; },
+      function (x, y) { return ((x + y) % 2 + (x * y) % 3) % 2 === 0; }
+    ];
+
+    function Matrix(v) {
+      this.size = v * 4 + 17;
+      this.mod = [];
+      this.fn = [];
+      for (var y = 0; y < this.size; y++) {
+        this.mod.push(new Array(this.size).fill(false));
+        this.fn.push(new Array(this.size).fill(false));
+      }
+    }
+    Matrix.prototype.setFn = function (x, y, dark) {
+      this.mod[y][x] = dark;
+      this.fn[y][x] = true;
+    };
+    Matrix.prototype.finder = function (cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) {
+        for (var dx = -4; dx <= 4; dx++) {
+          var x = cx + dx, y = cy + dy;
+          if (x < 0 || y < 0 || x >= this.size || y >= this.size) continue;
+          var d = Math.max(Math.abs(dx), Math.abs(dy));
+          this.setFn(x, y, d !== 2 && d !== 4);
+        }
+      }
+    };
+    Matrix.prototype.formatBits = function (ecl, mask) {
+      var data = (ecl.fmt << 3) | mask;
+      var rem = data;
+      for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var bits = ((data << 10) | rem) ^ 0x5412;
+      var bit = function (i) { return ((bits >>> i) & 1) !== 0; };
+      var s = this.size;
+      for (i = 0; i <= 5; i++) this.setFn(8, i, bit(i));
+      this.setFn(8, 7, bit(6));
+      this.setFn(8, 8, bit(7));
+      this.setFn(7, 8, bit(8));
+      for (i = 9; i < 15; i++) this.setFn(14 - i, 8, bit(i));
+      for (i = 0; i < 8; i++) this.setFn(s - 1 - i, 8, bit(i));
+      for (i = 8; i < 15; i++) this.setFn(8, s - 15 + i, bit(i));
+      this.setFn(8, s - 8, true); // dark module
+    };
+    Matrix.prototype.versionBits = function (v) {
+      if (v < 7) return;
+      var rem = v;
+      for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var bits = (v << 12) | rem;
+      for (i = 0; i < 18; i++) {
+        var dark = ((bits >>> i) & 1) !== 0;
+        var a = this.size - 11 + (i % 3), b = Math.floor(i / 3);
+        this.setFn(a, b, dark);
+        this.setFn(b, a, dark);
+      }
+    };
+    Matrix.prototype.functionPatterns = function (v, ecl) {
+      var s = this.size, i;
+      for (i = 0; i < s; i++) {
+        this.setFn(6, i, i % 2 === 0);
+        this.setFn(i, 6, i % 2 === 0);
+      }
+      this.finder(3, 3);
+      this.finder(s - 4, 3);
+      this.finder(3, s - 4);
+      var pos = alignmentPositions(v), n = pos.length;
+      for (i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) continue;
+          for (var dy = -2; dy <= 2; dy++) {
+            for (var dx = -2; dx <= 2; dx++) {
+              this.setFn(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+            }
+          }
+        }
+      }
+      this.formatBits(ecl, 0); // reserve
+      this.versionBits(v);
+    };
+    Matrix.prototype.codewords = function (data) {
+      var s = this.size, i = 0, total = data.length * 8;
+      for (var right = s - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < s; vert++) {
+          for (var j = 0; j < 2; j++) {
+            var x = right - j;
+            var upward = ((right + 1) & 2) === 0;
+            var y = upward ? s - 1 - vert : vert;
+            if (!this.fn[y][x] && i < total) {
+              this.mod[y][x] = ((data[i >>> 3] >>> (7 - (i & 7))) & 1) !== 0;
+              i++;
+            }
+          }
+        }
+      }
+    };
+    Matrix.prototype.applyMask = function (m) {
+      var f = MASKS[m];
+      for (var y = 0; y < this.size; y++) {
+        for (var x = 0; x < this.size; x++) {
+          if (!this.fn[y][x] && f(x, y)) this.mod[y][x] = !this.mod[y][x];
+        }
+      }
+    };
+    Matrix.prototype.penalty = function () {
+      var s = this.size, m = this.mod, p = 0, x, y;
+      // N1 (runs >= 5) and N3 (finder-like 1:1:3:1:1 with 4 light modules) per row and column.
+      for (var a = 0; a < s; a++) {
+        var runR = 0, runC = 0, lastR = null, lastC = null, bitsR = 0, bitsC = 0;
+        for (var b = 0; b < s; b++) {
+          var r = m[a][b], c = m[b][a];
+          if (r === lastR) runR++; else { if (runR >= 5) p += 3 + runR - 5; lastR = r; runR = 1; }
+          if (c === lastC) runC++; else { if (runC >= 5) p += 3 + runC - 5; lastC = c; runC = 1; }
+          bitsR = ((bitsR << 1) & 0x7FF) | (r ? 1 : 0);
+          bitsC = ((bitsC << 1) & 0x7FF) | (c ? 1 : 0);
+          if (b >= 10 && (bitsR === 0x5D0 || bitsR === 0x05D)) p += 40;
+          if (b >= 10 && (bitsC === 0x5D0 || bitsC === 0x05D)) p += 40;
+        }
+        if (runR >= 5) p += 3 + runR - 5;
+        if (runC >= 5) p += 3 + runC - 5;
+      }
+      // N2 (2×2 blocks of one colour)
+      for (y = 0; y < s - 1; y++) {
+        for (x = 0; x < s - 1; x++) {
+          var v = m[y][x];
+          if (v === m[y][x + 1] && v === m[y + 1][x] && v === m[y + 1][x + 1]) p += 3;
+        }
+      }
+      // N4 (dark/light balance)
+      var dark = 0;
+      for (y = 0; y < s; y++) for (x = 0; x < s; x++) if (m[y][x]) dark++;
+      p += Math.abs(Math.ceil((dark * 100 / (s * s)) / 5) - 10) * 10;
+      return p;
+    };
+
+    function utf8(str) {
+      if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(str));
+      return Array.from(unescape(encodeURIComponent(str)), function (ch) { return ch.charCodeAt(0); });
+    }
+
+    /**
+     * encode(text, { ecl: 'L'|'M'|'Q'|'H', minVersion, maxVersion, mask })
+     * → { version, size, ecl, mask, modules: boolean[size][size] (modules[y][x], true = dark) }
+     */
+    function encode(input, opts) {
+      opts = opts || {};
+      var bytes = typeof input === 'string' ? utf8(input) : Array.from(input);
+      var ecl = ECL[String(opts.ecl || 'M').toUpperCase()];
+      if (!ecl) throw new RangeError('Unknown error correction level');
+      var minV = opts.minVersion || 1, maxV = opts.maxVersion || 40;
+      if (minV < 1 || maxV > 40 || minV > maxV) throw new RangeError('Invalid version range');
+      var v = -1;
+      for (var t = minV; t <= maxV; t++) {
+        if (bytes.length <= byteCapacity(t, ecl)) { v = t; break; }
+      }
+      if (v < 0) {
+        var err = new RangeError('Data too long for a QR code (' + bytes.length + ' bytes)');
+        err.code = 'QR_TOO_LONG';
+        throw err;
+      }
+
+      var bits = [];
+      var push = function (val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      push(0x4, 4);
+      push(bytes.length, v < 10 ? 8 : 16);
+      bytes.forEach(function (b) { push(b, 8); });
+      var cap = dataCodewords(v, ecl) * 8;
+      push(0, Math.min(4, cap - bits.length));
+      push(0, (8 - bits.length % 8) % 8);
+      for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) push(pad, 8);
+      var data = [];
+      for (var i = 0; i < bits.length; i += 8) {
+        var byte = 0;
+        for (var j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+        data.push(byte);
+      }
+
+      var mx = new Matrix(v);
+      mx.functionPatterns(v, ecl);
+      mx.codewords(interleave(data, v, ecl));
+
+      var mask = opts.mask;
+      if (mask === undefined || mask === null || mask < 0) {
+        var best = Infinity;
+        for (var mm = 0; mm < 8; mm++) {
+          mx.applyMask(mm);
+          mx.formatBits(ecl, mm);
+          var score = mx.penalty();
+          if (score < best) { best = score; mask = mm; }
+          mx.applyMask(mm); // XOR again = undo
+        }
+      }
+      if (!(mask >= 0 && mask <= 7)) throw new RangeError('Invalid mask');
+      mx.applyMask(mask);
+      mx.formatBits(ecl, mask);
+      return { version: v, size: mx.size, ecl: ecl.name, mask: mask, modules: mx.mod };
+    }
+
+    function escapeXml(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c];
+      });
+    }
+
+    /** Crisp SVG: one path, horizontal runs merged, light quiet zone (default 4 modules). */
+    function toSvgString(qr, opts) {
+      opts = opts || {};
+      var border = opts.border === undefined ? 4 : opts.border;
+      var dim = qr.size + border * 2;
+      var d = [];
+      for (var y = 0; y < qr.size; y++) {
+        for (var x = 0; x < qr.size; x++) {
+          if (!qr.modules[y][x]) continue;
+          var run = 1;
+          while (x + run < qr.size && qr.modules[y][x + run]) run++;
+          d.push('M' + (x + border) + ' ' + (y + border) + 'h' + run + 'v1h-' + run + 'z');
+          x += run - 1;
+        }
+      }
+      var title = opts.title ? '<title>' + escapeXml(opts.title) + '</title>' : '';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '"' +
+        ' shape-rendering="crispEdges" role="img"' + (opts.title ? ' aria-label="' + escapeXml(opts.title) + '"' : '') + '>' +
+        title +
+        '<rect width="100%" height="100%" fill="' + (opts.light || '#ffffff') + '"/>' +
+        '<path fill="' + (opts.dark || '#000000') + '" d="' + d.join('') + '"/></svg>';
+    }
+
+    return { encode: encode, toSvgString: toSvgString, byteCapacity: function (v, e) { return byteCapacity(v, ECL[e]); } };
+  })();
+
+  // ---------- Android Enterprise provisioning payload (mirrors ProvisioningPayload.kt) ----------
+  var PailaProvisioning = (function () {
+    var ADMIN_COMPONENT = 'io.paila.bridge/io.paila.bridge.admin.PailaDeviceAdminReceiver';
+    var DEFAULT_APK_URL = 'https://github.com/paila-ch/paila/releases/latest/download/app-debug.apk';
+    var ALLOWED_WIFI_SECURITY = ['NONE', 'WPA', 'WEP', 'EAP'];
+    var CHECKSUM_RE = /^[A-Za-z0-9_-]{43}$/;
+    var P = 'android.app.extra.PROVISIONING_';
+
+    function PayloadError(issues) {
+      var e = new Error(issues.map(function (i) { return i.code; }).join(', '));
+      e.name = 'PayloadError';
+      e.issues = issues;
+      return e;
+    }
+
+    function urlIssue(raw) {
+      var s = String(raw == null ? '' : raw).trim();
+      if (!s) return 'URL_REQUIRED';
+      if (/^https:\/\/[^/?#]*@/i.test(s)) return 'URL_CREDENTIALS';
+      var u;
+      try { u = new URL(s); } catch (_) { return 'URL_INVALID'; }
+      if (u.protocol !== 'https:' || !u.hostname) return 'URL_NOT_HTTPS';
+      if (u.username || u.password) return 'URL_CREDENTIALS';
+      return null;
+    }
+
+    /** Throws PayloadError { issues: [{ code, field }] } listing every problem at once. */
+    function buildProvisioningPayload(o) {
+      o = o || {};
+      var issues = [];
+      var add = function (code, field) { issues.push({ code: code, field: field }); };
+
+      var url = String(o.downloadUrl == null ? '' : o.downloadUrl).trim();
+      var u = urlIssue(url);
+      if (u) add(u, 'downloadUrl');
+      var checksum = String(o.packageChecksum == null ? '' : o.packageChecksum).trim();
+      if (!CHECKSUM_RE.test(checksum)) add(checksum ? 'CHECKSUM_INVALID' : 'CHECKSUM_REQUIRED', 'packageChecksum');
+      var locale = String(o.locale == null ? 'de_CH' : o.locale).trim();
+      if (!locale) add('LOCALE_REQUIRED', 'locale');
+      var tz = String(o.timeZone == null ? 'Europe/Zurich' : o.timeZone).trim();
+      if (!tz) add('TZ_REQUIRED', 'timeZone');
+
+      var wifiOut = null;
+      if (o.wifi) {
+        var ssid = String(o.wifi.ssid == null ? '' : o.wifi.ssid).trim();
+        var sec = String(o.wifi.securityType == null ? 'WPA' : o.wifi.securityType).trim().toUpperCase();
+        var pw = o.wifi.password == null ? '' : String(o.wifi.password);
+        if (!ssid) add('WIFI_SSID_REQUIRED', 'wifiSsid');
+        if (ALLOWED_WIFI_SECURITY.indexOf(sec) < 0) add('WIFI_SECURITY_UNSUPPORTED', 'wifiSecurity');
+        else if (sec !== 'NONE' && !pw) add('WIFI_PASSWORD_REQUIRED', 'wifiPassword');
+        else if (sec === 'NONE' && pw) add('WIFI_PASSWORD_FORBIDDEN', 'wifiPassword');
+        wifiOut = { ssid: ssid, sec: sec, pw: pw, hidden: !!o.wifi.hidden };
+      }
+      if (issues.length) throw PayloadError(issues);
+
+      var payload = {};
+      payload[P + 'DEVICE_ADMIN_COMPONENT_NAME'] = ADMIN_COMPONENT;
+      payload[P + 'DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION'] = url;
+      payload[P + 'DEVICE_ADMIN_PACKAGE_CHECKSUM'] = checksum;
+      payload[P + 'LEAVE_ALL_SYSTEM_APPS_ENABLED'] = o.leaveAllSystemAppsEnabled === undefined ? true : !!o.leaveAllSystemAppsEnabled;
+      payload[P + 'SKIP_ENCRYPTION'] = !!o.skipEncryption;
+      payload[P + 'LOCALE'] = locale;
+      payload[P + 'TIME_ZONE'] = tz;
+      if (wifiOut) {
+        payload[P + 'WIFI_SSID'] = wifiOut.ssid;
+        payload[P + 'WIFI_SECURITY_TYPE'] = wifiOut.sec;
+        if (wifiOut.sec !== 'NONE' && wifiOut.pw) payload[P + 'WIFI_PASSWORD'] = wifiOut.pw;
+        if (wifiOut.hidden) payload[P + 'WIFI_HIDDEN'] = true;
+      }
+      var extras = {};
+      var owner = String(o.ownerDisplayName == null ? '' : o.ownerDisplayName).trim();
+      if (owner) extras.ownerDisplayName = owner;
+      var list = Array.isArray(o.allowedRecipients) ? o.allowedRecipients : [o.allowedRecipients];
+      var recipients = [];
+      list.forEach(function (s) {
+        String(s == null ? '' : s).split(',').forEach(function (r) { r = r.trim(); if (r) recipients.push(r); });
+      });
+      if (recipients.length) extras.allowedRecipientsCsv = recipients.join(',');
+      if (Object.keys(extras).length) payload[P + 'ADMIN_EXTRAS_BUNDLE'] = extras;
+      return payload;
+    }
+
+    async function sha256Base64Url(buffer) {
+      var digest = new Uint8Array(await root.crypto.subtle.digest('SHA-256', buffer));
+      var s = '';
+      for (var i = 0; i < digest.length; i++) s += String.fromCharCode(digest[i]);
+      return root.btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    return {
+      ADMIN_COMPONENT: ADMIN_COMPONENT,
+      DEFAULT_APK_URL: DEFAULT_APK_URL,
+      PASSWORD_KEY: P + 'WIFI_PASSWORD',
+      buildProvisioningPayload: buildProvisioningPayload,
+      sha256Base64Url: sha256Base64Url
+    };
+  })();
+
+  root.PailaQR = PailaQR;
+  root.PailaProvisioning = PailaProvisioning;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    var QR = window.PailaQR, PP = window.PailaProvisioning;
+
+    var EN = {
+      navLabel: 'Primary navigation',
+      langLabel: 'Language',
+      navHome: 'Home',
+      navHow: 'How it works',
+      navContact: 'Contact',
+      pill: 'Personal phone companion · Setup',
+      h1: 'Set up PAILA – in a few minutes',
+      lead: 'PAILA gets its <strong>own dedicated second phone</strong>. Create the QR code that lets the device set itself up here – or install PAILA on a device you already have.',
+      privacy: '<strong>100% local in your browser.</strong> Wi-Fi password, names and contacts never leave your device – no servers, no cookies, no tracking. Nothing is stored.',
+      tablistLabel: 'Choose a setup path',
+      tabNewTitle: 'New / factory-reset smartphone',
+      tabNewTag: 'Recommended',
+      tabNewSub: 'Set up by QR scan – PAILA manages the whole device',
+      tabExTitle: 'Existing second device without a reset',
+      tabExSub: 'e.g. a Boox reader or test phone – install the app directly',
+      s1Title: 'Your details',
+      s1Intro: 'Only the app link and checksum are required. Everything else is optional and can be changed later in the PAILA app.',
+      gPersonal: 'About you',
+      ownerLabel: 'What should PAILA call you?',
+      ownerPh: 'e.g. Stephan',
+      optional: '(optional)',
+      localeLabel: 'Device language',
+      localeDe: 'German (Switzerland)',
+      localeEn: 'English (US)',
+      tzLabel: 'Time zone',
+      recLabel: 'Trusted contacts',
+      recHint: 'Phone numbers PAILA may reply to without asking you first – separated by commas or new lines.',
+      gWifi: 'Wi-Fi for setup',
+      wifiToggle: 'Include Wi-Fi access (recommended if the device has no mobile data)',
+      ssidLabel: 'Wi-Fi name (SSID)',
+      secLabel: 'Security',
+      secNone: 'Open (no password)',
+      pwLabel: 'Wi-Fi password',
+      hiddenLabel: 'Hidden network',
+      gApp: 'PAILA app',
+      urlLabel: 'App download link (https://)',
+      urlHint: 'The new device downloads the app straight from here. Download the same file yourself to compute the checksum below:',
+      urlDownload: 'Download APK',
+      dropLabel: 'Check APK file',
+      dropTitle: 'Drop the APK here or tap to choose it',
+      dropHint: 'The SHA-256 checksum is computed locally – the file is never uploaded.',
+      sumLabel: 'Checksum (SHA-256, Base64URL, 43 characters)',
+      sumHint: 'Filled in automatically when you check the APK above. Android only installs the app if the checksum matches exactly.',
+      generate: 'Create QR code',
+      liveHint: 'The QR code updates automatically as soon as everything is valid.',
+      s2Title: 'Your QR code',
+      downloadSvg: 'Save as SVG',
+      secretWarn: '<strong>Heads-up:</strong> this QR code contains your Wi-Fi password in plain text. Only show it to the PAILA device and don’t share screenshots of it.',
+      jsonTitle: 'QR code contents (JSON)',
+      jsonLabel: 'JSON preview',
+      copyJson: 'Copy JSON',
+      revealPw: 'Show Wi-Fi password in preview',
+      s3Title: 'On the second phone',
+      g1Title: 'Factory-reset the dedicated second phone',
+      g1Text: 'Take an Android device (Android 10 or newer) that is just for PAILA and reset it to factory settings.',
+      g2Title: 'Tap 6× quickly on the welcome screen',
+      g2Text: 'Tap the same empty spot six times in a row. The QR scanner opens – sometimes Android asks for Wi-Fi first.',
+      g3Title: 'Scan this QR code',
+      g3Text: 'Point the camera at the code above. The device downloads the PAILA app and verifies the checksum.',
+      g4Title: 'Finish in the PAILA welcome assistant on the device',
+      g4Text: 'Confirm that PAILA may manage the device and follow the assistant until the green live status appears.',
+      afterNote: 'Afterwards, install the PAILA brain in Termux – exactly as described in the second tab, step 3.',
+      exTitle: 'A device you already have – no reset needed',
+      exIntro: 'Already have a second device, such as a Boox reader or a test phone, and don’t want to wipe anything? No problem: install PAILA directly and grant the permissions yourself.',
+      e1Title: 'Install the PAILA app',
+      e1Text: 'Open the download link on the second device and install the APK. Allow “Install unknown apps” once for your browser or file manager.',
+      e2Title: 'Make PAILA the device owner',
+      e2Text: 'For pros with ADB on a computer. This only works when <strong>no account</strong> is signed in on the device. First check that <code>Accounts: 0</code> is shown:',
+      e2Note: 'PAILA works without this step too – you simply confirm the permissions yourself in the app.',
+      e3Title: 'Install the PAILA brain in Termux',
+      e3Text: 'Install <a href="https://f-droid.org/packages/com.termux/" rel="noopener noreferrer">Termux from F-Droid</a>, open it and paste this line:',
+      e4Title: 'Connect and go',
+      e4Text: 'Copy the bridge token from the PAILA app into <code>~/.paila/paila.env</code> (line <code>PAILA_BRIDGE_TOKEN=</code>) and start the brain:',
+      copy: 'Copy',
+      footer: '&copy; 2026 PAILA · Pocket AI Live Assistant · Lovingly built in Switzerland'
+    };
+
+    var MSG = {
+      de: {
+        title: 'PAILA einrichten — QR-Assistent für dein Zweithandy',
+        description: 'Richte PAILA auf seinem eigenen Smartphone ein: QR-Code erstellen, scannen, fertig. Alles läuft lokal in deinem Browser – nichts verlässt dein Gerät.',
+        URL_REQUIRED: 'Bitte gib den Download-Link der App an.',
+        URL_INVALID: 'Das ist kein gültiger Link.',
+        URL_NOT_HTTPS: 'Der Link muss mit https:// beginnen.',
+        URL_CREDENTIALS: 'Der Link darf keine Zugangsdaten (name@…) enthalten.',
+        CHECKSUM_REQUIRED: 'Prüfsumme der APK fehlt – prüfe oben die APK-Datei.',
+        CHECKSUM_INVALID: 'Die Prüfsumme muss genau 43 Zeichen lang sein (A–Z, a–z, 0–9, - und _).',
+        LOCALE_REQUIRED: 'Bitte wähle eine Sprache.',
+        TZ_REQUIRED: 'Bitte gib eine Zeitzone an, z. B. Europe/Zurich.',
+        WIFI_SSID_REQUIRED: 'Bitte gib den WLAN-Namen an.',
+        WIFI_SECURITY_UNSUPPORTED: 'Diese WLAN-Sicherheit wird nicht unterstützt.',
+        WIFI_PASSWORD_REQUIRED: 'Für WPA und WEP braucht es ein Passwort.',
+        WIFI_PASSWORD_FORBIDDEN: 'Ein offenes WLAN hat kein Passwort.',
+        QR_TOO_LONG: 'Zu viele Angaben für einen QR-Code – kürze bitte die Kontaktliste.',
+        missing: 'Damit dein QR-Code entsteht, fehlt noch:',
+        emptyIdle: 'Fülle Schritt 1 aus – dann erscheint hier dein QR-Code.',
+        meta: 'QR-Version {v} · Fehlerkorrektur {e} · {b} Bytes',
+        svgTitle: 'PAILA-Einrichtungs-QR-Code',
+        copied: 'Kopiert ✓',
+        copyFailed: 'Kopieren hat nicht geklappt – bitte von Hand markieren.',
+        computing: 'Prüfsumme wird berechnet …',
+        fileOk: '{name} · {size} · Prüfsumme übernommen ✓',
+        fileNotApk: 'Das sieht nicht nach einer APK-Datei aus. Bitte wähle eine .apk-Datei.',
+        fileError: 'Die Datei konnte nicht gelesen werden.',
+        noCrypto: 'Dein Browser kann hier keine Prüfsumme berechnen (nur über https:// möglich).',
+        pwMasked: '•••••••• (verborgen)',
+        pwShow: 'Zeigen',
+        pwHide: 'Verbergen'
+      },
+      en: {
+        title: 'Set up PAILA — QR wizard for your second phone',
+        description: 'Set up PAILA on its own smartphone: create the QR code, scan, done. Everything runs locally in your browser – nothing leaves your device.',
+        URL_REQUIRED: 'Please enter the app download link.',
+        URL_INVALID: 'That is not a valid link.',
+        URL_NOT_HTTPS: 'The link must start with https://.',
+        URL_CREDENTIALS: 'The link must not contain credentials (name@…).',
+        CHECKSUM_REQUIRED: 'The APK checksum is missing – check the APK file above.',
+        CHECKSUM_INVALID: 'The checksum must be exactly 43 characters (A–Z, a–z, 0–9, - and _).',
+        LOCALE_REQUIRED: 'Please choose a language.',
+        TZ_REQUIRED: 'Please enter a time zone, e.g. Europe/Zurich.',
+        WIFI_SSID_REQUIRED: 'Please enter the Wi-Fi name.',
+        WIFI_SECURITY_UNSUPPORTED: 'This Wi-Fi security type is not supported.',
+        WIFI_PASSWORD_REQUIRED: 'WPA and WEP need a password.',
+        WIFI_PASSWORD_FORBIDDEN: 'An open network has no password.',
+        QR_TOO_LONG: 'Too much data for one QR code – please shorten the contact list.',
+        missing: 'To create your QR code, this is still missing:',
+        emptyIdle: 'Fill in step 1 – your QR code will appear here.',
+        meta: 'QR version {v} · error correction {e} · {b} bytes',
+        svgTitle: 'PAILA setup QR code',
+        copied: 'Copied ✓',
+        copyFailed: 'Copying didn’t work – please select the text manually.',
+        computing: 'Computing checksum …',
+        fileOk: '{name} · {size} · checksum filled in ✓',
+        fileNotApk: 'That doesn’t look like an APK file. Please choose a .apk file.',
+        fileError: 'The file could not be read.',
+        noCrypto: 'Your browser can’t compute a checksum here (only works over https://).',
+        pwMasked: '•••••••• (hidden)',
+        pwShow: 'Show',
+        pwHide: 'Hide'
+      }
+    };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('setup-form');
+    var state = { lang: 'de', localeTouched: false, touched: {}, submitted: false, svg: '', json: '', fileMsg: null };
+    var DE = {};
+
+    function t(key, vars) {
+      var s = (MSG[state.lang] && MSG[state.lang][key]) || MSG.de[key] || key;
+      if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+      return s;
+    }
+
+    // ---------- i18n ----------
+    function captureDefaults() {
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (!(k in DE)) DE[k] = el.innerHTML;
+        if (!(k in EN)) console.error('Missing EN translation: ' + k);
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+        el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+          var p = pair.split(':'), k = p[1];
+          if (!(k in DE)) DE[k] = el.getAttribute(p[0]);
+          if (!(k in EN)) console.error('Missing EN translation: ' + k);
+        });
+      });
+    }
+
+    function applyLang(lang, updateUrl) {
+      state.lang = lang === 'en' ? 'en' : 'de';
+      var dict = state.lang === 'en' ? EN : DE;
+      document.documentElement.lang = state.lang;
+      document.title = t('title');
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute('content', t('description'));
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        el.innerHTML = dict[el.getAttribute('data-i18n')];
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+        el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+          var p = pair.split(':');
+          el.setAttribute(p[0], dict[p[1]]);
+        });
+      });
+      document.querySelectorAll('[data-href-' + state.lang + ']').forEach(function (el) {
+        el.setAttribute('href', el.getAttribute('data-href-' + state.lang));
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(function (el) {
+        if (el.getAttribute('data-set-lang') === state.lang) el.setAttribute('aria-current', 'true');
+        else el.removeAttribute('aria-current');
+      });
+      syncRevealLabel();
+      if (!state.localeTouched) $('locale').value = state.lang === 'en' ? 'en_US' : 'de_CH';
+      if (updateUrl) {
+        var url = new URL(window.location.href);
+        if (state.lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+      if (state.fileMsg) setFileStatus(state.fileMsg.key, state.fileMsg.vars, state.fileMsg.cls);
+      render();
+    }
+
+    // ---------- Tabs ----------
+    var tabs = [$('tab-new'), $('tab-existing')];
+    function selectTab(tab, focus) {
+      tabs.forEach(function (tb) {
+        var on = tb === tab;
+        tb.setAttribute('aria-selected', on ? 'true' : 'false');
+        tb.tabIndex = on ? 0 : -1;
+        $(tb.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        selectTab(tab, false);
+        var url = new URL(window.location.href);
+        url.hash = i === 1 ? 'existing' : '';
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); selectTab(next, true); }
+      });
+    });
+
+    // ---------- Form → payload → QR ----------
+    var FIELD_INPUT = {
+      downloadUrl: 'apkUrl', packageChecksum: 'checksum', timeZone: 'timeZone',
+      wifiSsid: 'wifiSsid', wifiPassword: 'wifiPassword', wifiSecurity: 'wifiSecurity', locale: 'locale'
+    };
+
+    function readForm() {
+      var wifiOn = $('wifiEnabled').checked;
+      var sec = $('wifiSecurity').value;
+      return {
+        downloadUrl: $('apkUrl').value,
+        packageChecksum: $('checksum').value,
+        locale: $('locale').value,
+        timeZone: $('timeZone').value,
+        wifi: wifiOn ? {
+          ssid: $('wifiSsid').value,
+          securityType: sec,
+          password: sec === 'NONE' ? '' : $('wifiPassword').value,
+          hidden: $('wifiHidden').checked
+        } : null,
+        ownerDisplayName: $('ownerName').value,
+        allowedRecipients: $('recipients').value.split(/[\n,;]+/)
+      };
+    }
+
+    function clearFieldErrors() {
+      Object.keys(FIELD_INPUT).forEach(function (f) {
+        var input = $(FIELD_INPUT[f]);
+        input.removeAttribute('aria-invalid');
+        var err = $('err-' + FIELD_INPUT[f]);
+        if (err) { err.hidden = true; err.textContent = ''; }
+      });
+    }
+
+    function showEmpty(issues) {
+      var box = $('qr-box');
+      box.className = 'qr-box is-empty';
+      box.textContent = '';
+      var p = document.createElement('p');
+      p.textContent = issues && issues.length ? t('missing') : t('emptyIdle');
+      box.appendChild(p);
+      if (issues && issues.length) {
+        var ul = document.createElement('ul');
+        issues.forEach(function (i) {
+          var li = document.createElement('li');
+          li.textContent = t(i.code);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      $('qr-meta').textContent = '';
+      $('json-preview').textContent = '–';
+      $('download-svg').disabled = true;
+      $('copy-json').disabled = true;
+      $('secret-warn').hidden = true;
+      $('reveal-wrap').hidden = true;
+      state.svg = '';
+      state.json = '';
+    }
+
+    function encodeQr(json) {
+      // Prefer ECC M while the symbol stays reasonably small; fall back to L for long payloads.
+      try { return QR.encode(json, { ecl: 'M', maxVersion: 20 }); } catch (e) { return QR.encode(json, { ecl: 'L' }); }
+    }
+
+    function render() {
+      clearFieldErrors();
+      var payload;
+      try {
+        payload = PP.buildProvisioningPayload(readForm());
+      } catch (e) {
+        var issues = e.issues || [{ code: 'URL_INVALID', field: 'downloadUrl' }];
+        issues.forEach(function (i) {
+          var id = FIELD_INPUT[i.field];
+          if (!id || !(state.submitted || state.touched[id])) return;
+          $(id).setAttribute('aria-invalid', 'true');
+          var err = $('err-' + id);
+          if (err) { err.textContent = t(i.code); err.hidden = false; }
+        });
+        showEmpty(issues);
+        return false;
+      }
+      var json = JSON.stringify(payload);
+      var qr;
+      try { qr = encodeQr(json); } catch (e) { showEmpty([{ code: 'QR_TOO_LONG' }]); return false; }
+
+      state.json = json;
+      state.svg = QR.toSvgString(qr, { border: 4, title: t('svgTitle') });
+      var box = $('qr-box');
+      box.className = 'qr-box';
+      box.innerHTML = state.svg;
+      $('qr-meta').textContent = t('meta', {
+        v: qr.version, e: qr.ecl, b: new TextEncoder().encode(json).length
+      });
+
+      var hasPw = Object.prototype.hasOwnProperty.call(payload, PP.PASSWORD_KEY);
+      var preview = payload;
+      if (hasPw && !$('reveal-secrets').checked) {
+        preview = JSON.parse(json);
+        preview[PP.PASSWORD_KEY] = t('pwMasked');
+      }
+      $('json-preview').textContent = JSON.stringify(preview, null, 2);
+      $('secret-warn').hidden = !hasPw;
+      $('reveal-wrap').hidden = !hasPw;
+      $('download-svg').disabled = false;
+      $('copy-json').disabled = false;
+      return true;
+    }
+
+    form.addEventListener('input', function (e) {
+      if (e.target && e.target.id) state.touched[e.target.id] = true;
+      if (e.target.id === 'locale') state.localeTouched = true;
+      if (e.target.id === 'apkUrl') syncDownloadLink();
+      render();
+    });
+    form.addEventListener('change', function (e) {
+      if (e.target.id === 'wifiEnabled') $('wifi-fields').hidden = !e.target.checked;
+      if (e.target.id === 'wifiSecurity') syncPasswordField();
+      if (e.target.id === 'locale') state.localeTouched = true;
+      render();
+    });
+    form.addEventListener('focusout', function (e) {
+      if (e.target && e.target.id && !state.touched[e.target.id]) {
+        state.touched[e.target.id] = true;
+        render();
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.submitted = true;
+      var ok = render();
+      if (ok) {
+        var h = $('s2-title');
+        h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        h.focus({ preventScroll: true });
+      } else {
+        var bad = form.querySelector('[aria-invalid="true"]');
+        if (bad) bad.focus();
+      }
+    });
+    $('reveal-secrets').addEventListener('change', render);
+
+    function syncPasswordField() {
+      var none = $('wifiSecurity').value === 'NONE';
+      $('wifiPassword').disabled = none;
+      $('pw-reveal').disabled = none;
+      if (none) $('wifiPassword').value = '';
+    }
+
+    function syncDownloadLink() {
+      var v = $('apkUrl').value.trim();
+      var link = $('apk-download');
+      if (/^https:\/\/[^\s@]+$/i.test(v)) { link.href = v; link.removeAttribute('aria-disabled'); }
+      else { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); }
+    }
+
+    $('pw-reveal').addEventListener('click', function () {
+      var input = $('wifiPassword');
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      this.setAttribute('aria-pressed', show ? 'true' : 'false');
+      syncRevealLabel();
+    });
+    function syncRevealLabel() {
+      var btn = $('pw-reveal');
+      btn.textContent = t(btn.getAttribute('aria-pressed') === 'true' ? 'pwHide' : 'pwShow');
+    }
+
+    // ---------- APK checksum (local SHA-256) ----------
+    function setFileStatus(key, vars, cls) {
+      state.fileMsg = key ? { key: key, vars: vars, cls: cls } : null;
+      var el = $('file-status');
+      el.className = 'file-status' + (cls ? ' ' + cls : '');
+      el.textContent = key ? t(key, vars) : '';
+    }
+    function formatSize(bytes) {
+      var mb = bytes / (1024 * 1024);
+      return mb >= 1 ? mb.toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+    async function handleFile(file) {
+      if (!file) return;
+      if (!/\.apk$/i.test(file.name) && file.type !== 'application/vnd.android.package-archive') {
+        setFileStatus('fileNotApk', null, 'bad');
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle) { setFileStatus('noCrypto', null, 'bad'); return; }
+      setFileStatus('computing', null, '');
+      try {
+        var buf = await file.arrayBuffer();
+        var sum = await PP.sha256Base64Url(buf);
+        $('checksum').value = sum;
+        state.touched.checksum = true;
+        setFileStatus('fileOk', { name: file.name, size: formatSize(file.size) }, 'ok');
+        render();
+      } catch (err) {
+        setFileStatus('fileError', null, 'bad');
+      }
+    }
+    $('apkFile').addEventListener('change', function (e) { handleFile(e.target.files && e.target.files[0]); });
+    var dz = $('dropzone');
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('is-over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      dz.addEventListener(ev, function () { dz.classList.remove('is-over'); });
+    });
+    dz.addEventListener('drop', function (e) {
+      e.preventDefault();
+      handleFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+    // Never let a stray drop navigate away (and lose the form).
+    window.addEventListener('dragover', function (e) { e.preventDefault(); });
+    window.addEventListener('drop', function (e) { e.preventDefault(); });
+
+    // ---------- Copy & download ----------
+    function copyText(text, statusEl) {
+      var done = function () { statusEl.textContent = t('copied'); setTimeout(function () { statusEl.textContent = ''; }, 2500); };
+      var fail = function () { statusEl.textContent = t('copyFailed'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : fail(); });
+      } else if (legacyCopy(text)) done(); else fail();
+    }
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    $('copy-json').addEventListener('click', function () { if (state.json) copyText(state.json, $('json-status')); });
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () { copyText($(btn.getAttribute('data-copy')).textContent, $('cmd-status')); });
+    });
+    $('download-svg').addEventListener('click', function () {
+      if (!state.svg) return;
+      var url = URL.createObjectURL(new Blob([state.svg], { type: 'image/svg+xml' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'paila-setup-qr.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    // ---------- Language switch ----------
+    document.querySelectorAll('[data-set-lang]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        applyLang(a.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    // ---------- Init ----------
+    $('apkUrl').value = PP.DEFAULT_APK_URL;
+    captureDefaults();
+    syncPasswordField();
+    syncDownloadLink();
+    var params = new URLSearchParams(window.location.search);
+    if (window.location.hash === '#existing') selectTab(tabs[1], false);
+    applyLang(params.get('lang') === 'en' ? 'en' : 'de', false);
+
+    window.PailaSetup = { render: render, readForm: readForm };
+  })();
+  </script>
+</body>
+</html>
