@@ -1,33 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PAILA — Pocket AI Live Assistant</title>
-  <meta name="description" content="PAILA is your Pocket AI Live Assistant — an autonomous personal AI running on its own dedicated smartphone, never your personal phone, using its full hardware stack behind a deterministic security firewall." />
+  <title>PAILA — Dein persönlicher KI-Assistent auf seinem eigenen Smartphone</title>
+  <meta name="description" content="PAILA ist dein persönlicher KI-Assistent – nicht auf deinem Handy, sondern auf seinem eigenen Smartphone, seinem kleinen Rechenzentrum in deiner Hosentasche. Immer wach, immer loyal." />
   <link rel="canonical" href="https://paila.io/" />
+  <link rel="alternate" hreflang="de" href="https://paila.io/" />
+  <link rel="alternate" hreflang="en" href="https://paila.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://paila.io/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_CH" />
   <meta property="og:url" content="https://paila.io/" />
-  <meta property="og:title" content="PAILA — Pocket AI Live Assistant" />
-  <meta property="og:description" content="Always live. Always loyal. On its own dedicated smartphone — a small data center in your pocket." />
+  <meta property="og:title" content="PAILA — Dein persönlicher KI-Assistent in der Hosentasche" />
+  <meta property="og:description" content="Immer wach. Immer loyal. Nicht auf deinem Handy, sondern auf seinem eigenen Smartphone – seinem kleinen Rechenzentrum in der Hosentasche." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="PAILA — Pocket AI Live Assistant" />
-  <meta name="twitter:description" content="Always live. Always loyal. On its own dedicated smartphone — a small data center in your pocket." />
+  <meta name="twitter:description" content="Immer wach. Immer loyal. Auf seinem eigenen Smartphone – gebaut in der Schweiz." />
 
   <style>
     :root {
-      --bg: #070b14;
-      --surface: rgba(15, 23, 42, 0.72);
-      --surface-strong: rgba(15, 23, 42, 0.9);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.35);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #08111f;
+      --surface: rgba(17, 29, 49, 0.76);
+      --surface-strong: rgba(20, 35, 60, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --accent: #38bdf8;
       --live: #34d399;
-      --amber: #fbbf24;
+      --warm: #fbbf24;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,12 +47,13 @@
 
     body {
       background:
-        radial-gradient(960px 520px at 15% -80px, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(740px 480px at 85% 0px, rgba(52, 211, 153, 0.10), transparent 55%),
+        radial-gradient(960px 540px at 12% -60px, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(760px 500px at 88% -20px, rgba(52, 211, 153, 0.15), transparent 58%),
+        radial-gradient(620px 420px at 50% 40%, rgba(251, 191, 36, 0.05), transparent 65%),
         var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -76,8 +81,8 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      font-size: 1.25rem;
+      font-weight: 750;
+      font-size: 1.28rem;
       letter-spacing: 0.04em;
     }
 
@@ -89,16 +94,17 @@
     }
 
     .live-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
       background: var(--live);
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
       flex-shrink: 0;
     }
 
     nav {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px 20px;
     }
@@ -106,10 +112,31 @@
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       transition: color 0.15s ease;
     }
     nav a:hover { color: var(--text); }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .lang-switch a {
+      font-size: inherit;
+    }
+
+    .lang-switch span[aria-current="page"] {
+      color: var(--text);
+    }
 
     a:focus-visible {
       outline: 2px solid var(--accent);
@@ -131,25 +158,25 @@
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       margin-bottom: 24px;
     }
 
     h1 {
-      font-size: clamp(2.45rem, 5.8vw, 4rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.35rem, 5.5vw, 3.85rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
       font-weight: 800;
       margin-bottom: 20px;
     }
 
     .gradient {
-      background: linear-gradient(135deg, #ffffff 25%, var(--accent) 75%, var(--live));
+      background: linear-gradient(135deg, #ffffff 22%, var(--accent) 70%, var(--live));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -162,7 +189,7 @@
       margin-bottom: 32px;
     }
 
-    .lead strong { color: var(--text); font-weight: 600; }
+    .lead strong { color: var(--text); font-weight: 650; }
 
     .actions {
       display: flex;
@@ -174,9 +201,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-weight: 650;
       font-size: 0.96rem;
       text-decoration: none;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -194,7 +221,7 @@
       border: 1px solid var(--border);
     }
     .btn-secondary:hover {
-      border-color: rgba(148, 163, 184, 0.42);
+      border-color: rgba(148, 163, 184, 0.45);
       transform: translateY(-1px);
     }
 
@@ -205,7 +232,7 @@
     }
 
     .section {
-      padding: 40px 0;
+      padding: 42px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -213,7 +240,7 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--accent);
+      color: var(--live);
       font-weight: 700;
       margin-bottom: 8px;
     }
@@ -229,7 +256,7 @@
       color: var(--muted);
       max-width: 720px;
       margin-bottom: 28px;
-      font-size: 0.98rem;
+      font-size: 0.99rem;
     }
 
     .grid-3 {
@@ -251,8 +278,7 @@
     }
 
     @media (max-width: 860px) {
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
@@ -260,8 +286,8 @@
     }
 
     .card {
-      padding: 22px;
-      border-radius: 16px;
+      padding: 23px;
+      border-radius: 18px;
       border: 1px solid var(--border);
       background: var(--surface);
       backdrop-filter: blur(8px);
@@ -282,13 +308,13 @@
     }
 
     .card h2, .card h3 {
-      font-size: 1.06rem;
+      font-size: 1.07rem;
       margin-bottom: 8px;
       font-weight: 700;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--muted);
     }
 
@@ -297,8 +323,8 @@
       margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.89rem;
+      gap: 7px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -322,27 +348,27 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     .badge-done {
-      background: rgba(52, 211, 153, 0.14);
+      background: rgba(52, 211, 153, 0.16);
       color: var(--live);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.38);
     }
 
-    .badge-next {
-      background: rgba(56, 189, 248, 0.14);
+    .badge-active {
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.42);
     }
 
     .badge-vision {
-      background: rgba(251, 191, 36, 0.12);
-      color: var(--amber);
-      border: 1px solid rgba(251, 191, 36, 0.32);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warm);
+      border: 1px solid rgba(251, 191, 36, 0.35);
     }
 
     .tiers {
@@ -357,31 +383,22 @@
     }
 
     .tier {
-      padding: 16px 18px;
-      border-radius: 12px;
+      padding: 17px 19px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.55);
+      background: rgba(8, 17, 31, 0.62);
     }
 
     .tier strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       margin-bottom: 4px;
       color: var(--text);
     }
 
     .tier span {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84em;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 1px 5px;
-      border-radius: 5px;
     }
 
     footer {
@@ -393,7 +410,7 @@
       padding-top: 24px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     footer a {
@@ -410,182 +427,187 @@
         <span class="live-dot" aria-hidden="true"></span>
         <span>P<span class="logo-ai">AI</span>LA</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#architecture">Architecture</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#alltag">Im Alltag</a>
+        <a href="#so-funktionierts">So funktioniert’s</a>
         <a href="#roadmap">Roadmap</a>
-        <a href="https://github.com/paila-ch" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:hello@paila.io">Contact</a>
+        <a href="https://github.com/paila-ch/paila" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@paila.io">Kontakt</a>
+        <span class="lang-switch" role="group" aria-label="Sprache">
+          <span aria-current="page">DE</span>
+          <span aria-hidden="true">/</span>
+          <a href="/en/" lang="en" hreflang="en">EN</a>
+        </span>
       </nav>
     </header>
 
     <main>
-      <section class="hero" aria-label="Introduction">
+      <section class="hero" aria-label="Vorstellung">
         <div class="pill">
           <span class="live-dot" aria-hidden="true"></span>
-          Pocket AI Live Assistant · Built in Switzerland
+          Pocket AI Live Assistant · Entwickelt in der Schweiz
         </div>
 
-        <h1><span class="gradient">Always live. <br />Always loyal.</span></h1>
+        <h1><span class="gradient">Immer wach. <br />Immer für dich da.</span></h1>
 
         <p class="lead">
-          <strong>PAILA</strong> does not live on your personal phone — it runs on <strong>its own dedicated smartphone</strong>,
-          a small data center in your pocket. With its own SIM, accounts, sensors, and deterministic security firewall,
-          PAILA acts autonomously for you 24/7 without ever putting your personal device at risk.
+          <strong>PAILA</strong> läuft <strong>nicht auf deinem Handy, sondern auf seinem eigenen Smartphone</strong> –
+          seinem kleinen Rechenzentrum in deiner Hosentasche. Mit eigener SIM-Karte, eigenen Konten und klaren
+          Sicherheitsregeln nimmt dir PAILA den Alltag ab, ohne dass dein persönliches Handy je angetastet wird.
         </p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="mailto:hello@paila.io?subject=PAILA%20Early%20Access">Get in touch</a>
-          <a class="btn btn-secondary" href="#architecture">Explore the Architecture</a>
-          <a class="btn btn-secondary" href="https://github.com/paila-ch" rel="noopener noreferrer">Follow on GitHub</a>
+          <a class="btn btn-primary" href="mailto:hello@paila.io?subject=PAILA%20kennenlernen">Lass uns sprechen</a>
+          <a class="btn btn-secondary" href="#alltag">Was PAILA für dich tut</a>
+          <a class="btn btn-secondary" href="https://github.com/paila-ch/paila" rel="noopener noreferrer">Open Source auf GitHub</a>
         </div>
       </section>
 
-      <section class="section" aria-label="Core principles">
+      <section class="section" aria-label="Die drei Grundprinzipien">
         <div class="grid-3">
           <article class="card">
-            <div class="card-kicker">P · Pocket Data Center</div>
-            <h2>Its Own Dedicated Phone</h2>
-            <p>Never touches your personal smartphone. Clean hardware, SIM, and account isolation with a built-in battery UPS and 5G uplink.</p>
+            <div class="card-kicker">P · Pocket-Rechenzentrum</div>
+            <h2>Sein eigenes Smartphone</h2>
+            <p>Dein privates Handy bleibt ganz deins. PAILA hat sein eigenes Gerät, seine eigene Nummer und seine eigenen Konten – sauber getrennt und mit Akku immer einsatzbereit.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">L · Live 24/7</div>
-            <h2>Full Hardware Ownership</h2>
-            <p>Uninterrupted access to telephony, notifications, cameras, mic, GPS, BLE, NFC, and native apps — switching seamlessly between Pocket and Docked modes.</p>
+            <div class="card-kicker">L · Live rund um die Uhr</div>
+            <h2>Mit allen Smartphone-Sinnen</h2>
+            <p>Kein Chatfenster, das du erst öffnen musst: PAILA nutzt Telefon, Nachrichten, Sprache, Standort, Bluetooth, NFC und Apps – unterwegs sparsam und auf dem Pult hellwach.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">A · Loyal Assistant</div>
-            <h2>Deterministic Guardrails</h2>
-            <p>Aligned strictly with you. Untrusted messages can never hijack privileged actions; high-stakes actions require your explicit, single-use approval.</p>
+            <div class="card-kicker">A · Loyal nur dir gegenüber</div>
+            <h2>Sicherheit, auf die du dich verlässt</h2>
+            <p>Fremde Nachrichten können PAILA niemals austricksen. Bei heiklen Aktionen fragt PAILA erst kurz bei dir nach – und du entscheidest mit einem Tipp.</p>
           </article>
         </div>
       </section>
 
-      <section id="capabilities" class="section" aria-labelledby="cap-heading">
-        <div class="section-kicker">Full Smartphone Feature Stack</div>
-        <h2 id="cap-heading">Every sensor, radio, and app — working for you</h2>
+      <section id="alltag" class="section" aria-labelledby="alltag-heading">
+        <div class="section-kicker">Ein echtes Gegenüber im Alltag</div>
+        <h2 id="alltag-heading">Was ein Assistent kann, wenn ihm das ganze Smartphone gehört</h2>
         <p class="section-intro">
-          Because PAILA owns its entire smartphone, every subsystem becomes a structured, policy-gated capability rather than a restricted background widget.
+          Weil PAILA sein eigenes Smartphone hat, muss er sich Bildschirm, Mikrofon und Apps nicht mit dir teilen – er kann sie rund um die Uhr sinnvoll für dich einsetzen.
         </p>
 
         <div class="grid-3">
           <article class="card">
-            <div class="card-kicker">Telephony &amp; Voice</div>
-            <h3>Own SIM, SMS &amp; SIP Calls</h3>
-            <p>Dedicated phone number for SMS and messenger verification, paired with a policy-gated SIP/VoIP voice coordinator for bidirectional AI calling and call screening.</p>
+            <div class="card-kicker">Telefon &amp; Nachrichten</div>
+            <h3>Eigene Nummer, SMS &amp; Anrufe</h3>
+            <p>PAILA empfängt SMS auf seiner eigenen SIM, bereitet Antworten vor und kann über Voice-Anrufe Termine abklären oder unbekannte Anrufe freundlich entgegennehmen.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">Apps &amp; Messaging</div>
-            <h3>Headless Replies &amp; UI Control</h3>
-            <p>Direct replies to WhatsApp, Threema, Signal, Telegram, and SMS via <code>NotificationListenerService</code> without waking the screen, plus semantic <code>AccessibilityService</code> UI automation.</p>
+            <div class="card-kicker">Messenger &amp; Apps</div>
+            <h3>Antwortet direkt – auch ohne API</h3>
+            <p>Über WhatsApp, Threema, Signal oder Telegram antwortet PAILA direkt aus der Benachrichtigung – und kann bei Bedarf auch normale Android-Apps sicher bedienen.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">Edge Tier-0 Audio</div>
-            <h3>Local VAD, Wake-Word &amp; TTS</h3>
-            <p>PCM16 voice activity detection, wake-word filtering, and local STT/TTS adapters keep silence and routine commands off the cloud.</p>
+            <div class="card-kicker">Sprache direkt auf dem Gerät</div>
+            <h3>Hört zu, ohne alles in die Cloud zu schicken</h3>
+            <p>Stille, Aktivierungswort und kurze Sprachbefehle verarbeitet PAILA direkt lokal auf dem Gerät – schnell, privat und auch im Tunnel ohne Netz.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">Context &amp; Radios</div>
-            <h3>GPS, BLE, NFC &amp; Vision</h3>
-            <p>Location awareness, Bluetooth presence sensing, NFC tag intake, ambient light/proximity sensors, and camera pipeline hooks for scanning and live context.</p>
+            <div class="card-kicker">Sensoren &amp; Umgebung</div>
+            <h3>GPS, Bluetooth, NFC &amp; Kamera</h3>
+            <p>PAILA merkt, ob du unterwegs oder im Büro bist, erkennt NFC-Tags per kurzem Antippen und hat die Kamera parat für Belege, QR-Codes oder kurze Blicke.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">Power &amp; Longevity</div>
-            <h3>Pocket vs. Docked Modes</h3>
-            <p>Adaptive heartbeat switches between low-power mobile operation, desk docked mode, thermal throttling, and 80% charge-cap alerts to protect 24/7 battery health.</p>
+            <div class="card-kicker">Hosentasche &amp; Schreibtisch</div>
+            <h3>Passt sich deinem Rhythmus an</h3>
+            <p>In der Tasche schont PAILA den Akku. Auf der Ladestation schaltet er in den Dock-Modus – inklusive Hinweis ab 80 % Ladestand, damit der Akku jahrelang hält.</p>
           </article>
           <article class="card">
-            <div class="card-kicker">Memory &amp; Routing</div>
-            <h3>Local-First Hybrid Brain</h3>
-            <p>On-phone episodic &amp; semantic memory with 3-tier routing (Edge Tier 0 → Fast Cloud → Frontier) that degrades gracefully offline.</p>
+            <div class="card-kicker">Gedächtnis &amp; Intelligenz</div>
+            <h3>Merkt sich, was dir wichtig ist</h3>
+            <p>Wichtige Hinweise, Nachrichten und Notizen bleiben lokal im eigenen Gedächtnis auf dem Gerät. Starke Cloud-KI nutzt PAILA nur dann, wenn es wirklich Sinn ergibt.</p>
           </article>
         </div>
       </section>
 
-      <section id="architecture" class="section" aria-labelledby="arch-heading">
-        <div class="section-kicker">Two-Part Pocket Architecture</div>
-        <h2 id="arch-heading">One MCP hardware contract — from bridge to standalone pocket brain</h2>
+      <section id="so-funktionierts" class="section" aria-labelledby="arch-heading">
+        <div class="section-kicker">Einfach gedacht, sauber gebaut</div>
+        <h2 id="arch-heading">Körper und Gehirn – sicher vereint in einem Gerät</h2>
         <p class="section-intro">
-          PAILA separates the native Android hardware body from the Linux AI brain over a local-only Model Context Protocol (MCP) interface on <code>127.0.0.1:8765</code>.
+          Unter der Haube teilt PAILA seine Arbeit klar auf: Eine schlanke Android-App steuert sicher die Smartphone-Hardware, während das lokale Linux-Gehirn direkt daneben denkt und plant.
         </p>
 
         <div class="grid-2">
           <article class="card card-highlight">
-            <div class="card-kicker">Body · Android APK (Phase 1)</div>
+            <div class="card-kicker">Der Körper · Android-App (Phase 1)</div>
             <h3>PAILA Hardware Bridge</h3>
-            <p>A lightweight Kotlin Foreground Service exposing 16 <code>phone.*</code> MCP tools strictly on loopback with dual-token authentication.</p>
+            <p>Stellt die Smartphone-Funktionen ausschliesslich lokal auf dem Gerät bereit – geschützt durch eine feste Sicherheits-Schranke im Code.</p>
             <ul role="list">
-              <li>Separate <code>bridgeToken</code> (agent) and <code>ownerToken</code> (approvals)</li>
-              <li>Native <code>PolicyGate</code> enforcing canonical argument-bound approvals</li>
-              <li>Authoritative package resolution to prevent UI/notification spoofing</li>
-              <li>Live on-device status and owner approval dashboard</li>
+              <li>Getrennte Schlüssel für den Assistenten und deine Freigaben</li>
+              <li>Jede Freigabe gilt nur einmal und exakt für die angezeigte Aktion</li>
+              <li>Schützt sensible Apps wie Banking oder Einstellungen zuverlässig</li>
+              <li>Übersichtlicher Status-Bildschirm mit sofortiger Pause-Taste</li>
             </ul>
           </article>
 
           <article class="card card-highlight">
-            <div class="card-kicker">Brain · On-Phone Linux (Phase 2)</div>
-            <h3>PAILA Standalone Pocket Brain</h3>
-            <p>Zero-native-dependency Node.js runtime running directly on PAILA's phone via Android Virtualization Framework (AVF) Linux or Termux.</p>
+            <div class="card-kicker">Das Gehirn · Linux auf dem Handy (Phase 2)</div>
+            <h3>PAILA Pocket Brain</h3>
+            <p>Läuft direkt auf PAILAs eigenem Smartphone (in Termux oder dem Android-Linux-Terminal) – leichtgewichtig, offen und auch offline handlungsfähig.</p>
             <ul role="list">
-              <li>Adaptive heartbeat driven by live battery, charging &amp; proximity sensors</li>
-              <li>Strict untrusted-input taint propagation (including recalled memory)</li>
-              <li>Edge Tier-0 VAD, wake-word triage, and local-first JSONL memory</li>
-              <li>SIP voice call coordinator &amp; deduplicated owner approval relay</li>
+              <li>Wechselt automatisch zwischen Hosentaschen-, Dock- und Sparmodus</li>
+              <li>Trennt strikt zwischen deinen Befehlen und fremden Nachrichten</li>
+              <li>Lokales Gedächtnis, lokale Spracherkennung und SIP-Telefonie</li>
+              <li>Sendet dir Freigabe-Bitten direkt auf dein persönliches Handy</li>
             </ul>
           </article>
         </div>
 
-        <div class="tiers" role="group" aria-label="Three-tier capability firewall">
+        <div class="tiers" role="group" aria-label="Dreistufiges Sicherheitsprinzip">
           <div class="tier">
-            <strong>Tier 0 · Autonomous</strong>
-            <span>Read-only sensors, battery/mode telemetry, active notifications, location, BLE, NFC, and memory recall.</span>
+            <strong>Stufe 0 · Selbstständig beobachten</strong>
+            <span>Akku, Standort, Benachrichtigungen, Sensoren und dein lokales Gedächtnis liest PAILA jederzeit selbstständig.</span>
           </div>
           <div class="tier">
-            <strong>Tier 1 · Bounded</strong>
-            <span>Direct replies, allowlisted SMS, safe-app UI actions, and local TTS — only from trusted owner context.</span>
+            <strong>Stufe 1 · In klaren Grenzen handeln</strong>
+            <span>Bekannten Kontakten antworten oder kurz sprechen darf PAILA nur, wenn der Auftrag wirklich von dir kommt.</span>
           </div>
           <div class="tier">
-            <strong>Tier 2 · Owner-Approved</strong>
-            <span>Outbound calls, unknown recipients, sensitive apps, and any action touched by untrusted input require single-use owner approval.</span>
+            <strong>Stufe 2 · Erst nach deinem OK</strong>
+            <span>Anrufe, unbekannte Empfänger, sensible Apps oder Anfragen aus fremden Nachrichten warten immer auf deine Freigabe.</span>
           </div>
         </div>
       </section>
 
       <section id="roadmap" class="section" aria-labelledby="roadmap-heading">
-        <div class="section-kicker">Evolution Path</div>
-        <h2 id="roadmap-heading">From pocket hardware bridge to dedicated AI appliance</h2>
+        <div class="section-kicker">Wohin die Reise geht</div>
+        <h2 id="roadmap-heading">Schritt für Schritt zum echten persönlichen Assistenten</h2>
         <p class="section-intro">
-          Because every layer speaks the same <code>phone.*</code> MCP contract, PAILA evolves from developer prototype to consumer device without rewrites.
+          PAILA wächst offen und modular – von der ersten lauffähigen Hardware-Brücke bis zum fertigen Begleiter für alle.
         </p>
 
         <div class="grid-4">
           <article class="card">
-            <span class="badge badge-done">Phase 1 · Built</span>
-            <h3>Hardware MCP Bridge</h3>
-            <p>Kotlin Android APK, deterministic <code>PolicyGate</code>, loopback MCP server, and tunnel-ready Node client.</p>
+            <span class="badge badge-done">Phase 1 · Fertig</span>
+            <h3>Hardware-Brücke</h3>
+            <p>Android-App mit lokalem MCP-Server, Sicherheits-Schranke und allen zentralen Smartphone-Funktionen.</p>
           </article>
           <article class="card">
-            <span class="badge badge-done">Phase 2 · Built</span>
-            <h3>On-Phone Linux Brain</h3>
-            <p>Self-contained AVF/Termux brain with Pocket/Docked modes, Edge Tier-0 voice, local memory, and SIP calling.</p>
+            <span class="badge badge-done">Phase 2 · Fertig</span>
+            <h3>Gehirn auf dem Gerät</h3>
+            <p>Eigenständiges Linux-Gehirn direkt auf PAILAs Gerät mit Dock-/Taschenmodus, lokalem Gedächtnis und Voice-Pipeline.</p>
           </article>
           <article class="card">
-            <span class="badge badge-next">Phase 3 · Next</span>
-            <h3>Device-Owner Setup</h3>
-            <p>Zero-root QR provisioning on any dedicated Android phone with persistent permissions and live status face.</p>
+            <span class="badge badge-active">Phase 3 · In Arbeit</span>
+            <h3>Ein-Scan-Einrichtung</h3>
+            <p>Jedes Android-Zweithandy per QR-Code als PAILA-Gerät einrichten – mit ruhigem Live-Status-Gesicht und Pause-Schalter.</p>
           </article>
           <article class="card">
             <span class="badge badge-vision">Phase 4 · Vision</span>
-            <h3>PAILA OS Appliance</h3>
-            <p>Hardened AOSP/GrapheneOS ROM unlocking native SIM voice-call audio, invisible virtual displays, and kernel charge caps.</p>
+            <h3>PAILA OS</h3>
+            <p>Eigenes gehärtetes System für native SIM-Sprachanrufe, unsichtbare App-Displays und sanfte Akkupflege auf Kernel-Ebene.</p>
           </article>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>&copy; 2026 PAILA · Pocket AI Live Assistant · Switzerland</span>
-      <span><a href="https://paila.io">paila.io</a> &middot; <a href="mailto:hello@paila.io">hello@paila.io</a></span>
+      <span>&copy; 2026 PAILA · Pocket AI Live Assistant · Mit Freude entwickelt in der Schweiz</span>
+      <span><a href="https://paila.io">paila.io</a> &middot; <a href="mailto:hello@paila.io">hello@paila.io</a> &middot; <a href="/en/" lang="en" hreflang="en">English</a></span>
     </footer>
   </div>
 </body>

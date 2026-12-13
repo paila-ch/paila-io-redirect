@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PAILA — Your Personal AI Assistant on Its Own Smartphone</title>
+  <meta name="description" content="PAILA is your Pocket AI Live Assistant — not on your personal phone, but on its own dedicated smartphone, a small data center in your pocket. Always live, always loyal." />
+  <link rel="canonical" href="https://paila.io/en/" />
+  <link rel="alternate" hreflang="de" href="https://paila.io/" />
+  <link rel="alternate" hreflang="en" href="https://paila.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://paila.io/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paila.io/en/" />
+  <meta property="og:title" content="PAILA — Your Personal AI Assistant in Your Pocket" />
+  <meta property="og:description" content="Always live. Always loyal. Not on your phone, but on its own dedicated smartphone — its own small data center in your pocket." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PAILA — Pocket AI Live Assistant" />
+  <meta name="twitter:description" content="Always live. Always loyal. On its own dedicated smartphone — built in Switzerland." />
+
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: rgba(17, 29, 49, 0.76);
+      --surface-strong: rgba(20, 35, 60, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --live: #34d399;
+      --warm: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
+    html, body { min-height: 100%; }
+
+    body {
+      background:
+        radial-gradient(960px 540px at 12% -60px, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(760px 500px at 88% -20px, rgba(52, 211, 153, 0.15), transparent 58%),
+        radial-gradient(620px 420px at 50% 40%, rgba(251, 191, 36, 0.05), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 56px; min-height: 100vh; display: flex; flex-direction: column; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 52px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 750; font-size: 1.28rem; letter-spacing: 0.04em; }
+    .logo-ai { background: linear-gradient(135deg, var(--accent), var(--live)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .live-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--live); box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22); flex-shrink: 0; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.93rem; transition: color 0.15s ease; }
+    nav a:hover { color: var(--text); }
+    .lang-switch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+    .lang-switch a { font-size: inherit; }
+    .lang-switch span[aria-current="page"] { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    main { flex: 1; display: flex; flex-direction: column; }
+    .hero { padding-bottom: 56px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+    h1 { font-size: clamp(2.35rem, 5.5vw, 3.85rem); line-height: 1.1; letter-spacing: -0.025em; font-weight: 800; margin-bottom: 20px; }
+    .gradient { background: linear-gradient(135deg, #ffffff 22%, var(--accent) 70%, var(--live)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(1.06rem, 2.1vw, 1.24rem); color: var(--muted); max-width: 720px; margin-bottom: 32px; }
+    .lead strong { color: var(--text); font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 13px; font-weight: 650; font-size: 0.96rem; text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--live)); color: #06101c; }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: rgba(148, 163, 184, 0.45); transform: translateY(-1px); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .btn-primary:hover, .btn-secondary:hover { transform: none; } }
+    .section { padding: 42px 0; border-top: 1px solid var(--border); }
+    .section-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--live); font-weight: 700; margin-bottom: 8px; }
+    .section > h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin-bottom: 10px; font-weight: 750; }
+    .section-intro { color: var(--muted); max-width: 720px; margin-bottom: 28px; font-size: 0.99rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 860px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+    .card { padding: 23px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(8px); }
+    .card-highlight { border-color: var(--border-strong); background: var(--surface-strong); }
+    .card-kicker { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .card h2, .card h3 { font-size: 1.07rem; margin-bottom: 8px; font-weight: 700; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .card ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 0.9rem; color: var(--muted); }
+    .card li { position: relative; padding-left: 1.25em; }
+    .card li::before { content: "→"; content: "→" / ""; position: absolute; left: 0; color: var(--live); font-weight: 700; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .badge-done { background: rgba(52, 211, 153, 0.16); color: var(--live); border: 1px solid rgba(52, 211, 153, 0.38); }
+    .badge-active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.42); }
+    .badge-vision { background: rgba(251, 191, 36, 0.14); color: var(--warm); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    @media (max-width: 720px) { .tiers { grid-template-columns: 1fr; } }
+    .tier { padding: 17px 19px; border-radius: 14px; border: 1px solid var(--border); background: rgba(8, 17, 31, 0.62); }
+    .tier strong { display: block; font-size: 0.94rem; margin-bottom: 4px; color: var(--text); }
+    .tier span { font-size: 0.88rem; color: var(--muted); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/en/">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>P<span class="logo-ai">AI</span>LA</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#everyday">Everyday Life</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/paila-ch/paila" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@paila.io">Contact</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="/" lang="de" hreflang="de">DE</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">EN</span>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <div class="pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          Pocket AI Live Assistant · Built in Switzerland
+        </div>
+
+        <h1><span class="gradient">Always live. <br />Always here for you.</span></h1>
+
+        <p class="lead">
+          <strong>PAILA</strong> does <strong>not run on your personal phone — it lives on its own dedicated smartphone</strong>,
+          a small data center in your pocket. With its own SIM, own accounts, and clear safety guardrails, PAILA takes care of
+          everyday tasks 24/7 while keeping your personal phone untouched.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:hello@paila.io?subject=Meet%20PAILA">Say hello</a>
+          <a class="btn btn-secondary" href="#everyday">What PAILA does for you</a>
+          <a class="btn btn-secondary" href="https://github.com/paila-ch/paila" rel="noopener noreferrer">Open Source on GitHub</a>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Three core principles">
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-kicker">P · Pocket Data Center</div>
+            <h2>Its Own Smartphone</h2>
+            <p>Your personal phone stays completely yours. PAILA has its own device, own phone number, and own accounts — cleanly isolated with a built-in battery.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">L · Live 24/7</div>
+            <h2>Every Smartphone Sense</h2>
+            <p>Not a chat window you have to remember to open: PAILA uses calls, messages, voice, location, Bluetooth, NFC, and apps — light in your pocket and wide awake on your desk.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">A · Loyal to You</div>
+            <h2>Safety You Can Trust</h2>
+            <p>Untrusted messages can never trick PAILA into taking risky actions. Anything sensitive waits for your quick, explicit approval.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="everyday" class="section" aria-labelledby="everyday-heading">
+        <div class="section-kicker">A Real Everyday Partner</div>
+        <h2 id="everyday-heading">What an assistant can do when the whole phone belongs to it</h2>
+        <p class="section-intro">
+          Because PAILA owns its entire smartphone, it never has to compete with you for the screen, mic, or apps — it puts every feature to work for you.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-kicker">Phone &amp; Messages</div>
+            <h3>Own Number, SMS &amp; Voice Calls</h3>
+            <p>Receives SMS on its own SIM, prepares replies, and handles appointment or screening voice calls through a policy-gated SIP voice bridge.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Messengers &amp; Apps</div>
+            <h3>Replies Directly — Even Without APIs</h3>
+            <p>Replies to WhatsApp, Threema, Signal, and Telegram straight from notifications, and safely operates standard Android apps when needed.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">On-Device Voice</div>
+            <h3>Listens Locally First</h3>
+            <p>Silence detection, wake-word listening, and quick voice commands stay on the phone itself — fast, private, and working even offline.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Sensors &amp; Context</div>
+            <h3>GPS, Bluetooth, NFC &amp; Camera</h3>
+            <p>Knows when you are commuting or at your desk, reads NFC tags on tap, and keeps the camera ready for receipts, QR codes, or quick visual checks.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Pocket &amp; Desk</div>
+            <h3>Adapts to Your Rhythm</h3>
+            <p>Saves battery in your pocket, switches to rich desk mode when docked, and alerts at 80% charge so the battery stays healthy 24/7.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Memory &amp; Intelligence</div>
+            <h3>Remembers What Matters</h3>
+            <p>Notes, messages, and reminders live in PAILA’s own local memory on the phone. Cloud AI is only called when deeper reasoning truly helps.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section" aria-labelledby="arch-heading">
+        <div class="section-kicker">Simple Idea, Solid Engineering</div>
+        <h2 id="arch-heading">Body and brain — working safely together on one device</h2>
+        <p class="section-intro">
+          Under the hood, PAILA splits its work cleanly: a lightweight Android app safely controls the phone hardware, while an on-phone Linux brain thinks and plans right next to it.
+        </p>
+
+        <div class="grid-2">
+          <article class="card card-highlight">
+            <div class="card-kicker">The Body · Android App (Phase 1)</div>
+            <h3>PAILA Hardware Bridge</h3>
+            <p>Exposes the phone’s hardware strictly on localhost behind a deterministic policy firewall enforced in native code.</p>
+            <ul role="list">
+              <li>Separate keys for the assistant and your personal approvals</li>
+              <li>Single-use approvals locked to the exact action shown to you</li>
+              <li>Protects sensitive apps like banking and device settings</li>
+              <li>Calm live status face with an instant pause switch</li>
+            </ul>
+          </article>
+
+          <article class="card card-highlight">
+            <div class="card-kicker">The Brain · Linux on the Phone (Phase 2)</div>
+            <h3>PAILA Pocket Brain</h3>
+            <p>Runs right on PAILA’s dedicated phone (via Termux or Android’s Linux terminal) — lightweight, open source, and resilient offline.</p>
+            <ul role="list">
+              <li>Automatic Pocket, Docked, and Low-Power mode switching</li>
+              <li>Strict separation between your commands and external messages</li>
+              <li>Local memory, on-device voice triage, and SIP voice calling</li>
+              <li>Relays approval requests straight to your personal phone</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tiers" role="group" aria-label="Three-tier safety principle">
+          <div class="tier">
+            <strong>Tier 0 · Observe Autonomously</strong>
+            <span>Battery, location, notifications, sensors, and local memory are always readable on-device.</span>
+          </div>
+          <div class="tier">
+            <strong>Tier 1 · Act Within Bounds</strong>
+            <span>Replying to known contacts or speaking aloud is only allowed from your trusted commands.</span>
+          </div>
+          <div class="tier">
+            <strong>Tier 2 · Ask You First</strong>
+            <span>Calls, unknown recipients, sensitive apps, and anything triggered by external messages always wait for your OK.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section" aria-labelledby="roadmap-heading">
+        <div class="section-kicker">Where We’re Headed</div>
+        <h2 id="roadmap-heading">Step by step toward a real personal assistant</h2>
+        <p class="section-intro">
+          PAILA grows openly and modularly — from a working hardware bridge to a friendly everyday companion.
+        </p>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="badge badge-done">Phase 1 · Built</span>
+            <h3>Hardware Bridge</h3>
+            <p>Android app with local MCP server, policy firewall, and full smartphone hardware access.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-done">Phase 2 · Built</span>
+            <h3>On-Phone Brain</h3>
+            <p>Standalone Linux brain running on PAILA’s phone with Pocket/Docked modes, local memory, and voice.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-active">Phase 3 · In Progress</span>
+            <h3>One-Scan Setup</h3>
+            <p>Provision any dedicated Android phone via one QR code — complete with a calm live status face and pause switch.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-vision">Phase 4 · Vision</span>
+            <h3>PAILA OS</h3>
+            <p>Hardened OS appliance unlocking native SIM voice-call audio, invisible app displays, and kernel battery care.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 PAILA · Pocket AI Live Assistant · Built with care in Switzerland</span>
+      <span><a href="https://paila.io">paila.io</a> &middot; <a href="mailto:hello@paila.io">hello@paila.io</a> &middot; <a href="/" lang="de" hreflang="de">Deutsch</a></span>
+    </footer>
+  </div>
+</body>
+</html>
