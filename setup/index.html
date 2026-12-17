@@ -524,6 +524,9 @@
 
       <!-- Tab 1: QR provisioning -->
       <section role="tabpanel" id="panel-new" aria-labelledby="tab-new">
+        <p class="warn" role="note" data-i18n="wipeWarn">
+          <strong>⚠️ Wichtig – alle Daten werden gelöscht:</strong> Für die QR-Einrichtung wird das Smartphone auf <strong>Werkseinstellungen zurückgesetzt</strong>. Verwende <strong>niemals</strong> dein privates Haupthandy, sondern ein eigenes Zweitgerät – und sichere wichtige Daten vorher. Willst du nichts löschen, wähle oben <em>«Bestehendes Zweitgerät ohne Zurücksetzen»</em>.
+        </p>
         <form id="setup-form" class="card" novalidate autocomplete="off">
           <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2 data-i18n="s1Title">Deine Angaben</h2></div>
           <p class="intro" data-i18n="s1Intro">Nur Link und Prüfsumme der App sind Pflicht. Alles andere ist freiwillig und lässt sich später in der PAILA-App ändern.</p>
@@ -1179,6 +1182,7 @@
       tabNewSub: 'Set up by QR scan – PAILA manages the whole device',
       tabExTitle: 'Existing second device without a reset',
       tabExSub: 'e.g. a Boox reader or test phone – install the app directly',
+      wipeWarn: '<strong>⚠️ Important – this erases all data:</strong> QR setup requires a <strong>factory reset</strong> of the smartphone. <strong>Never</strong> use your personal main phone — use a dedicated spare Android device and back up anything important first. If you don’t want to wipe a device, choose <em>“Existing second device without a reset”</em> above.',
       s1Title: 'Your details',
       s1Intro: 'Only the app link and checksum are required. Everything else is optional and can be changed later in the PAILA app.',
       gPersonal: 'About you',

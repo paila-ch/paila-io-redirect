@@ -114,6 +114,8 @@
     .ea-list li { position: relative; padding-left: 1.3em; }
     .ea-list li::before { content: "→"; content: "→" / ""; position: absolute; left: 0; color: var(--live); font-weight: 700; }
     .ea-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
+    .ea-warn { margin: 16px 0 0; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.42); background: rgba(251, 191, 36, 0.08); font-size: 0.87rem; color: var(--muted); line-height: 1.5; }
+    .ea-warn strong { color: var(--warm); }
     .ea-note { font-size: 0.85rem; color: var(--muted); margin: 0; }
     .ea-note a { color: var(--accent); text-decoration: none; }
     .ea-note a:hover { text-decoration: underline; }
@@ -187,6 +189,9 @@
                 <li><strong>Why you want Early Access</strong> — what excites you or makes you curious about PAILA.</li>
                 <li><strong>What you’ll use PAILA for</strong> — the everyday tasks or ideas you want to try first.</li>
               </ul>
+              <p class="ea-warn" role="note">
+                <strong>⚠️ Heads up:</strong> The recommended setup requires a <strong>dedicated spare Android phone</strong> and wipes it (factory reset — all data on that phone is erased). Never use your personal main phone.
+              </p>
               <div class="ea-actions">
                 <a class="btn btn-primary" href="mailto:hello@paila.io?subject=Early%20Access%20Request%3A%20PAILA&amp;body=Hi%20PAILA%20team%2C%0D%0A%0D%0AI%27d%20love%20to%20join%20the%20PAILA%20Early%20Access.%0D%0A%0D%0A1.%20Why%20I%20want%20Early%20Access%3A%0D%0A%5BBriefly%20share%20what%20excites%20you%20about%20PAILA%5D%0D%0A%0D%0A2.%20What%20I%20will%20use%20PAILA%20for%3A%0D%0A%5BYour%20main%20use%20cases%20or%20everyday%20tasks%5D%0D%0A%0D%0A3.%20%28Optional%29%20Spare%20Android%20device%20%2F%20background%3A%0D%0A%5Be.g.%20phone%20model%2C%20if%20you%20already%20have%20one%5D%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20name%5D">Open email template</a>
                 <p class="ea-note">Or write directly to <a href="mailto:hello@paila.io">hello@paila.io</a></p>
