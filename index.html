@@ -165,6 +165,19 @@
       color: var(--muted);
       font-size: 0.85rem;
       margin-bottom: 24px;
+      text-decoration: none;
+    }
+
+    .pill-ea {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--text);
+      font-weight: 550;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill-ea:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.14);
     }
 
     h1 {
@@ -227,7 +240,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .pill-ea { transition: none; }
       .btn-primary:hover, .btn-secondary:hover { transform: none; }
     }
 
@@ -401,6 +414,124 @@
       color: var(--muted);
     }
 
+    .ea-card {
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      background: linear-gradient(145deg, rgba(20, 35, 60, 0.94), rgba(11, 24, 44, 0.94));
+      box-shadow: 0 18px 48px rgba(4, 12, 24, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .ea-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .ea-grid { grid-template-columns: 1fr; }
+      .ea-card { padding: 22px; }
+    }
+
+    .ea-card h2 {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      font-weight: 750;
+    }
+
+    .ea-card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 14px;
+    }
+
+    .ea-card strong { color: var(--text); font-weight: 650; }
+
+    .ea-list {
+      list-style: none;
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .ea-list li {
+      position: relative;
+      padding-left: 1.3em;
+    }
+
+    .ea-list li::before {
+      content: "→";
+      content: "→" / "";
+      position: absolute;
+      left: 0;
+      color: var(--live);
+      font-weight: 700;
+    }
+
+    .ea-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 22px;
+    }
+
+    .ea-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .ea-note a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ea-note a:hover { text-decoration: underline; }
+
+    .ea-template {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(8, 17, 31, 0.8);
+      overflow: hidden;
+    }
+
+    .ea-template-head {
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .ea-template-meta {
+      padding: 10px 15px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ea-template pre {
+      padding: 14px 15px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
     footer {
       display: flex;
       flex-wrap: wrap;
@@ -428,6 +559,7 @@
         <span>P<span class="logo-ai">AI</span>LA</span>
       </a>
       <nav aria-label="Hauptnavigation">
+        <a href="#early-access">Early Access</a>
         <a href="#alltag">Im Alltag</a>
         <a href="#so-funktionierts">So funktioniert’s</a>
         <a href="#roadmap">Roadmap</a>
@@ -444,10 +576,10 @@
 
     <main>
       <section class="hero" aria-label="Vorstellung">
-        <div class="pill">
+        <a class="pill pill-ea" href="#early-access">
           <span class="live-dot" aria-hidden="true"></span>
-          Persönlicher Alltags-Intelligenz-Live-Assistent · Entwickelt in der Schweiz
-        </div>
+          Early Access jetzt offen · Entwickelt in der Schweiz
+        </a>
 
         <h1><span class="gradient">Immer wach. <br />Immer für dich da.</span></h1>
 
@@ -458,10 +590,56 @@
         </p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="/setup/">Jetzt einrichten</a>
-          <a class="btn btn-secondary" href="mailto:hello@paila.io?subject=PAILA%20kennenlernen">Lass uns sprechen</a>
+          <a class="btn btn-primary" href="#early-access">Early Access anfragen</a>
+          <a class="btn btn-secondary" href="/setup/">Jetzt einrichten</a>
           <a class="btn btn-secondary" href="#alltag">Was PAILA für dich tut</a>
           <a class="btn btn-secondary" href="https://github.com/paila-ch/paila" rel="noopener noreferrer">Open Source auf GitHub</a>
+        </div>
+      </section>
+
+      <section id="early-access" class="section" aria-labelledby="ea-heading">
+        <div class="ea-card">
+          <div class="ea-grid">
+            <div>
+              <span class="badge badge-vision">Early Access · Begrenzte Plätze</span>
+              <h2 id="ea-heading">Hol dir Early Access für PAILA</h2>
+              <p>
+                Wir nehmen die ersten Testerinnen und Tester persönlich auf, damit dein Einstieg rund läuft und dein
+                Feedback direkt in PAILA einfliesst.
+              </p>
+              <p>Schreib uns einfach eine kurze E-Mail und erzähl uns:</p>
+              <ul class="ea-list" role="list">
+                <li><strong>Warum du Early Access möchtest</strong> – was dich an PAILA begeistert oder neugierig macht.</li>
+                <li><strong>Wofür du PAILA nutzen willst</strong> – welche Aufgaben im Alltag PAILA für dich übernehmen soll.</li>
+              </ul>
+              <div class="ea-actions">
+                <a class="btn btn-primary" href="mailto:hello@paila.io?subject=Early%20Access%20Anfrage%3A%20PAILA&amp;body=Hallo%20PAILA-Team%2C%0D%0A%0D%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20Early%20Access%20zu%20PAILA.%0D%0A%0D%0A1.%20Warum%20ich%20Early%20Access%20m%C3%B6chte%3A%0D%0A%5BKurz%20erz%C3%A4hlen%2C%20was%20dich%20an%20PAILA%20reizt%5D%0D%0A%0D%0A2.%20Wof%C3%BCr%20ich%20PAILA%20nutzen%20m%C3%B6chte%3A%0D%0A%5BDeine%20wichtigsten%20Ideen%20oder%20Alltagsaufgaben%5D%0D%0A%0D%0A3.%20%28Optional%29%20Vorhandenes%20Android-Zweitger%C3%A4t%20%2F%20Erfahrung%3A%0D%0A%5Bz.%20B.%20Modell%2C%20falls%20schon%20eines%20bereitliegt%5D%0D%0A%0D%0AViele%20Gr%C3%BCsse%0D%0A%5BDein%20Name%5D">E-Mail mit Vorlage öffnen</a>
+                <p class="ea-note">Oder direkt an <a href="mailto:hello@paila.io">hello@paila.io</a></p>
+              </div>
+            </div>
+            <div class="ea-template" aria-label="E-Mail-Vorlage für Early Access">
+              <div class="ea-template-head">E-Mail-Vorlage</div>
+              <div class="ea-template-meta">
+                <span><strong>An:</strong> hello@paila.io</span>
+                <span><strong>Betreff:</strong> Early Access Anfrage: PAILA</span>
+              </div>
+              <pre>Hallo PAILA-Team,
+
+ich interessiere mich für den Early Access zu PAILA.
+
+1. Warum ich Early Access möchte:
+[Kurz erzählen, was dich an PAILA reizt]
+
+2. Wofür ich PAILA nutzen möchte:
+[Deine wichtigsten Ideen oder Alltagsaufgaben]
+
+3. (Optional) Vorhandenes Android-Zweitgerät / Erfahrung:
+[z. B. Modell, falls schon eines bereitliegt]
+
+Viele Grüsse
+[Dein Name]</pre>
+            </div>
+          </div>
         </div>
       </section>
 
