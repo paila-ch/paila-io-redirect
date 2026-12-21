@@ -214,24 +214,24 @@
               <div class="ea-row-2">
                 <div class="ea-field">
                   <label for="ea-email">Email *</label>
-                  <input id="ea-email" name="email" type="email" required autocomplete="email" class="ea-input" placeholder="you@example.com" />
+                  <input id="ea-email" name="email" type="email" maxlength="254" required autocomplete="email" class="ea-input" placeholder="you@example.com" />
                 </div>
                 <div class="ea-field">
                   <label for="ea-name">Name <span class="ea-opt">(optional)</span></label>
-                  <input id="ea-name" name="name" type="text" autocomplete="name" class="ea-input" placeholder="Your first name" />
+                  <input id="ea-name" name="name" type="text" maxlength="120" autocomplete="name" class="ea-input" placeholder="Your first name" />
                 </div>
               </div>
               <div class="ea-field">
                 <label for="ea-why">Why do you want Early Access? *</label>
-                <textarea id="ea-why" name="why" rows="2" required class="ea-input" placeholder="What excites you or makes you curious about PAILA…"></textarea>
+                <textarea id="ea-why" name="why" rows="2" maxlength="1500" required class="ea-input" placeholder="What excites you or makes you curious about PAILA…"></textarea>
               </div>
               <div class="ea-field">
                 <label for="ea-use">What will you use PAILA for? *</label>
-                <textarea id="ea-use" name="useCase" rows="2" required class="ea-input" placeholder="Your main ideas or everyday tasks…"></textarea>
+                <textarea id="ea-use" name="useCase" rows="2" maxlength="1500" required class="ea-input" placeholder="Your main ideas or everyday tasks…"></textarea>
               </div>
               <div class="ea-field">
                 <label for="ea-device">Spare Android phone <span class="ea-opt">(optional)</span></label>
-                <input id="ea-device" name="device" type="text" class="ea-input" placeholder="e.g. Samsung Galaxy S10, Pixel 6…" />
+                <input id="ea-device" name="device" type="text" maxlength="200" class="ea-input" placeholder="e.g. Samsung Galaxy S10, Pixel 6…" />
               </div>
               <input type="text" name="website" class="ea-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <button type="submit" id="ea-submit" class="btn btn-primary ea-submit">Request Early Access</button>
@@ -400,6 +400,7 @@
       }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (btn.disabled) return;
         var data = {
           email: (form.email.value || '').trim(),
           name: (form.name.value || '').trim(),
@@ -409,13 +410,19 @@
           website: (form.website.value || '').trim(),
           lang: 'en'
         };
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+        if (data.email.length > 254 || !/^[^\s<>@,"';:]+@[^\s<>@,"';:]+\.[^\s<>@,"';:]{2,}$/.test(data.email)) {
           setStatus('Please enter a valid email address.', 'err');
           form.email.focus();
           return;
         }
-        if (data.why.length < 5 || data.useCase.length < 5) {
-          setStatus('Please briefly answer both required questions.', 'err');
+        if (data.why.length < 5) {
+          setStatus('Please briefly answer why you want Early Access (at least 5 characters).', 'err');
+          form.why.focus();
+          return;
+        }
+        if (data.useCase.length < 5) {
+          setStatus('Please briefly answer what you’ll use PAILA for (at least 5 characters).', 'err');
+          form.useCase.focus();
           return;
         }
         btn.disabled = true;
@@ -427,8 +434,11 @@
           body: JSON.stringify(data)
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (body) {
-            if (!res.ok || !body.ok) {
-              throw new Error(body.error || 'request_failed');
+            if (res.status === 429) {
+              throw new Error('rate_limited');
+            }
+            if (!res.ok || !body || !body.ok) {
+              throw new Error((body && body.error) || 'request_failed');
             }
             setStatus('Thanks! Your request is in — we’ll reply to ' + data.email + ' shortly.', 'ok');
             form.reset();
