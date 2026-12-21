@@ -119,10 +119,23 @@
     .ea-note { font-size: 0.85rem; color: var(--muted); margin: 0; }
     .ea-note a { color: var(--accent); text-decoration: none; }
     .ea-note a:hover { text-decoration: underline; }
-    .ea-template { border-radius: 14px; border: 1px solid var(--border); background: rgba(8, 17, 31, 0.8); overflow: hidden; }
-    .ea-template-head { padding: 10px 15px; border-bottom: 1px solid var(--border); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
-    .ea-template-meta { padding: 10px 15px; border-bottom: 1px dashed var(--border); font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
-    .ea-template pre { padding: 14px 15px; font-family: inherit; font-size: 0.84rem; line-height: 1.55; color: var(--text); white-space: pre-wrap; word-break: break-word; margin: 0; }
+    .ea-form { border-radius: 14px; border: 1px solid var(--border); background: rgba(8, 17, 31, 0.82); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .ea-form-head { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .ea-field { display: flex; flex-direction: column; gap: 5px; }
+    .ea-field label { font-size: 0.83rem; font-weight: 600; color: var(--text); }
+    .ea-field .ea-opt { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+    .ea-input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(15, 27, 46, 0.9); color: var(--text); font-family: inherit; font-size: 0.9rem; line-height: 1.45; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+    .ea-input::placeholder { color: rgba(203, 213, 225, 0.45); }
+    .ea-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+    textarea.ea-input { resize: vertical; min-height: 66px; }
+    .ea-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 520px) { .ea-row-2 { grid-template-columns: 1fr; } }
+    .ea-submit { width: 100%; justify-content: center; border: none; cursor: pointer; font-family: inherit; margin-top: 2px; }
+    .ea-submit:disabled { opacity: 0.65; cursor: wait; }
+    .ea-status { font-size: 0.86rem; line-height: 1.45; min-height: 1.2em; margin: 0; }
+    .ea-status.ok { color: var(--live); }
+    .ea-status.err { color: var(--warm); }
+    .ea-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--text); }
@@ -184,7 +197,7 @@
                 We’re onboarding the first testers personally so you get a smooth start and your feedback directly
                 shapes PAILA.
               </p>
-              <p>Send us a short email telling us:</p>
+              <p>Fill in the short form and tell us:</p>
               <ul class="ea-list" role="list">
                 <li><strong>Why you want Early Access</strong> — what excites you or makes you curious about PAILA.</li>
                 <li><strong>What you’ll use PAILA for</strong> — the everyday tasks or ideas you want to try first.</li>
@@ -193,32 +206,37 @@
                 <strong>⚠️ Heads up:</strong> The recommended setup requires a <strong>dedicated spare Android phone</strong> and wipes it (factory reset — all data on that phone is erased). Never use your personal main phone.
               </p>
               <div class="ea-actions">
-                <a class="btn btn-primary" href="mailto:hello@paila.io?subject=Early%20Access%20Request%3A%20PAILA&amp;body=Hi%20PAILA%20team%2C%0D%0A%0D%0AI%27d%20love%20to%20join%20the%20PAILA%20Early%20Access.%0D%0A%0D%0A1.%20Why%20I%20want%20Early%20Access%3A%0D%0A%5BBriefly%20share%20what%20excites%20you%20about%20PAILA%5D%0D%0A%0D%0A2.%20What%20I%20will%20use%20PAILA%20for%3A%0D%0A%5BYour%20main%20use%20cases%20or%20everyday%20tasks%5D%0D%0A%0D%0A3.%20%28Optional%29%20Spare%20Android%20device%20%2F%20background%3A%0D%0A%5Be.g.%20phone%20model%2C%20if%20you%20already%20have%20one%5D%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20name%5D">Open email template</a>
-                <p class="ea-note">Or write directly to <a href="mailto:hello@paila.io">hello@paila.io</a></p>
+                <p class="ea-note">Prefer email? Write directly to <a href="mailto:hello@paila.io?subject=Early%20Access%20Request%3A%20PAILA">hello@paila.io</a></p>
               </div>
             </div>
-            <div class="ea-template" aria-label="Early Access email template">
-              <div class="ea-template-head">Email template</div>
-              <div class="ea-template-meta">
-                <span><strong>To:</strong> hello@paila.io</span>
-                <span><strong>Subject:</strong> Early Access Request: PAILA</span>
+            <form id="ea-form" class="ea-form" novalidate aria-label="Early Access form">
+              <div class="ea-form-head">Apply directly</div>
+              <div class="ea-row-2">
+                <div class="ea-field">
+                  <label for="ea-email">Email *</label>
+                  <input id="ea-email" name="email" type="email" required autocomplete="email" class="ea-input" placeholder="you@example.com" />
+                </div>
+                <div class="ea-field">
+                  <label for="ea-name">Name <span class="ea-opt">(optional)</span></label>
+                  <input id="ea-name" name="name" type="text" autocomplete="name" class="ea-input" placeholder="Your first name" />
+                </div>
               </div>
-              <pre>Hi PAILA team,
-
-I’d love to join the PAILA Early Access.
-
-1. Why I want Early Access:
-[Briefly share what excites you about PAILA]
-
-2. What I will use PAILA for:
-[Your main use cases or everyday tasks]
-
-3. (Optional) Spare Android device / background:
-[e.g. phone model, if you already have one]
-
-Best regards,
-[Your name]</pre>
-            </div>
+              <div class="ea-field">
+                <label for="ea-why">Why do you want Early Access? *</label>
+                <textarea id="ea-why" name="why" rows="2" required class="ea-input" placeholder="What excites you or makes you curious about PAILA…"></textarea>
+              </div>
+              <div class="ea-field">
+                <label for="ea-use">What will you use PAILA for? *</label>
+                <textarea id="ea-use" name="useCase" rows="2" required class="ea-input" placeholder="Your main ideas or everyday tasks…"></textarea>
+              </div>
+              <div class="ea-field">
+                <label for="ea-device">Spare Android phone <span class="ea-opt">(optional)</span></label>
+                <input id="ea-device" name="device" type="text" class="ea-input" placeholder="e.g. Samsung Galaxy S10, Pixel 6…" />
+              </div>
+              <input type="text" name="website" class="ea-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button type="submit" id="ea-submit" class="btn btn-primary ea-submit">Request Early Access</button>
+              <p id="ea-status" class="ea-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </section>
@@ -370,5 +388,65 @@ Best regards,
       <span><a href="https://paila.io">paila.io</a> &middot; <a href="mailto:hello@paila.io">hello@paila.io</a> &middot; <a href="/" lang="de" hreflang="de">Deutsch</a></span>
     </footer>
   </div>
+  <script>
+    (function () {
+      var form = document.getElementById('ea-form');
+      if (!form) return;
+      var btn = document.getElementById('ea-submit');
+      var status = document.getElementById('ea-status');
+      function setStatus(msg, cls) {
+        status.className = 'ea-status' + (cls ? ' ' + cls : '');
+        status.textContent = msg;
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = {
+          email: (form.email.value || '').trim(),
+          name: (form.name.value || '').trim(),
+          why: (form.why.value || '').trim(),
+          useCase: (form.useCase.value || '').trim(),
+          device: (form.device.value || '').trim(),
+          website: (form.website.value || '').trim(),
+          lang: 'en'
+        };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+          setStatus('Please enter a valid email address.', 'err');
+          form.email.focus();
+          return;
+        }
+        if (data.why.length < 5 || data.useCase.length < 5) {
+          setStatus('Please briefly answer both required questions.', 'err');
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        setStatus('', '');
+        fetch('https://api.paila.io/early-access', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok || !body.ok) {
+              throw new Error(body.error || 'request_failed');
+            }
+            setStatus('Thanks! Your request is in — we’ll reply to ' + data.email + ' shortly.', 'ok');
+            form.reset();
+          });
+        }).catch(function (err) {
+          if (err && err.message === 'rate_limited') {
+            setStatus('Too many requests. Please try again later or email hello@paila.io.', 'err');
+          } else {
+            setStatus('Could not send right now. Please email hello@paila.io directly.', 'err');
+          }
+        }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = 'Request Early Access';
+        });
+      });
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"412cc91cdb894a5fa91df6daef38af04"}'></script>
 </body>
 </html>

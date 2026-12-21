@@ -506,42 +506,110 @@
     }
     .ea-note a:hover { text-decoration: underline; }
 
-    .ea-template {
+    .ea-form {
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(8, 17, 31, 0.8);
-      overflow: hidden;
+      background: rgba(8, 17, 31, 0.82);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .ea-template-head {
-      padding: 10px 15px;
-      border-bottom: 1px solid var(--border);
+    .ea-form-head {
       font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       font-weight: 700;
+      margin-bottom: 2px;
     }
 
-    .ea-template-meta {
-      padding: 10px 15px;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
+    .ea-field {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 5px;
     }
 
-    .ea-template pre {
-      padding: 14px 15px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      line-height: 1.55;
+    .ea-field label {
+      font-size: 0.83rem;
+      font-weight: 600;
       color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
+    }
+
+    .ea-field .ea-opt {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.78rem;
+    }
+
+    .ea-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 27, 46, 0.9);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ea-input::placeholder { color: rgba(203, 213, 225, 0.45); }
+    .ea-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    textarea.ea-input {
+      resize: vertical;
+      min-height: 66px;
+    }
+
+    .ea-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .ea-row-2 { grid-template-columns: 1fr; }
+    }
+
+    .ea-submit {
+      width: 100%;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 2px;
+    }
+
+    .ea-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .ea-status {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      min-height: 1.2em;
       margin: 0;
+    }
+
+    .ea-status.ok { color: var(--live); }
+    .ea-status.err { color: var(--warm); }
+    .ea-status a { color: var(--accent); }
+
+    .ea-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     footer {
@@ -619,7 +687,7 @@
                 Wir nehmen die ersten Testerinnen und Tester persönlich auf, damit dein Einstieg rund läuft und dein
                 Feedback direkt in PAILA einfliesst.
               </p>
-              <p>Schreib uns einfach eine kurze E-Mail und erzähl uns:</p>
+              <p>Füll einfach kurz das Formular aus und erzähl uns:</p>
               <ul class="ea-list" role="list">
                 <li><strong>Warum du Early Access möchtest</strong> – was dich an PAILA begeistert oder neugierig macht.</li>
                 <li><strong>Wofür du PAILA nutzen willst</strong> – welche Aufgaben im Alltag PAILA für dich übernehmen soll.</li>
@@ -628,32 +696,37 @@
                 <strong>⚠️ Wichtig:</strong> Für die empfohlene Einrichtung brauchst du ein <strong>eigenes Android-Zweitgerät</strong>, das dabei auf Werkseinstellungen zurückgesetzt wird (alle Daten darauf werden gelöscht). Verwende niemals dein privates Haupthandy.
               </p>
               <div class="ea-actions">
-                <a class="btn btn-primary" href="mailto:hello@paila.io?subject=Early%20Access%20Anfrage%3A%20PAILA&amp;body=Hallo%20PAILA-Team%2C%0D%0A%0D%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20Early%20Access%20zu%20PAILA.%0D%0A%0D%0A1.%20Warum%20ich%20Early%20Access%20m%C3%B6chte%3A%0D%0A%5BKurz%20erz%C3%A4hlen%2C%20was%20dich%20an%20PAILA%20reizt%5D%0D%0A%0D%0A2.%20Wof%C3%BCr%20ich%20PAILA%20nutzen%20m%C3%B6chte%3A%0D%0A%5BDeine%20wichtigsten%20Ideen%20oder%20Alltagsaufgaben%5D%0D%0A%0D%0A3.%20%28Optional%29%20Vorhandenes%20Android-Zweitger%C3%A4t%20%2F%20Erfahrung%3A%0D%0A%5Bz.%20B.%20Modell%2C%20falls%20schon%20eines%20bereitliegt%5D%0D%0A%0D%0AViele%20Gr%C3%BCsse%0D%0A%5BDein%20Name%5D">E-Mail mit Vorlage öffnen</a>
-                <p class="ea-note">Oder direkt an <a href="mailto:hello@paila.io">hello@paila.io</a></p>
+                <p class="ea-note">Lieber per E-Mail? Schreib direkt an <a href="mailto:hello@paila.io?subject=Early%20Access%20Anfrage%3A%20PAILA">hello@paila.io</a></p>
               </div>
             </div>
-            <div class="ea-template" aria-label="E-Mail-Vorlage für Early Access">
-              <div class="ea-template-head">E-Mail-Vorlage</div>
-              <div class="ea-template-meta">
-                <span><strong>An:</strong> hello@paila.io</span>
-                <span><strong>Betreff:</strong> Early Access Anfrage: PAILA</span>
+            <form id="ea-form" class="ea-form" novalidate aria-label="Early-Access-Formular">
+              <div class="ea-form-head">Direkt anfragen</div>
+              <div class="ea-row-2">
+                <div class="ea-field">
+                  <label for="ea-email">E-Mail *</label>
+                  <input id="ea-email" name="email" type="email" required autocomplete="email" class="ea-input" placeholder="du@beispiel.ch" />
+                </div>
+                <div class="ea-field">
+                  <label for="ea-name">Name <span class="ea-opt">(optional)</span></label>
+                  <input id="ea-name" name="name" type="text" autocomplete="name" class="ea-input" placeholder="Dein Vorname" />
+                </div>
               </div>
-              <pre>Hallo PAILA-Team,
-
-ich interessiere mich für den Early Access zu PAILA.
-
-1. Warum ich Early Access möchte:
-[Kurz erzählen, was dich an PAILA reizt]
-
-2. Wofür ich PAILA nutzen möchte:
-[Deine wichtigsten Ideen oder Alltagsaufgaben]
-
-3. (Optional) Vorhandenes Android-Zweitgerät / Erfahrung:
-[z. B. Modell, falls schon eines bereitliegt]
-
-Viele Grüsse
-[Dein Name]</pre>
-            </div>
+              <div class="ea-field">
+                <label for="ea-why">Warum möchtest du Early Access? *</label>
+                <textarea id="ea-why" name="why" rows="2" required class="ea-input" placeholder="Was dich an PAILA reizt oder neugierig macht…"></textarea>
+              </div>
+              <div class="ea-field">
+                <label for="ea-use">Wofür willst du PAILA nutzen? *</label>
+                <textarea id="ea-use" name="useCase" rows="2" required class="ea-input" placeholder="Deine wichtigsten Ideen oder Alltagsaufgaben…"></textarea>
+              </div>
+              <div class="ea-field">
+                <label for="ea-device">Android-Zweitgerät <span class="ea-opt">(optional)</span></label>
+                <input id="ea-device" name="device" type="text" class="ea-input" placeholder="z. B. Samsung Galaxy S10, Pixel 6…" />
+              </div>
+              <input type="text" name="website" class="ea-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button type="submit" id="ea-submit" class="btn btn-primary ea-submit">Early Access anfragen</button>
+              <p id="ea-status" class="ea-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </section>
@@ -805,5 +878,65 @@ Viele Grüsse
       <span><a href="https://paila.io">paila.io</a> &middot; <a href="mailto:hello@paila.io">hello@paila.io</a> &middot; <a href="/en/" lang="en" hreflang="en">English</a></span>
     </footer>
   </div>
+  <script>
+    (function () {
+      var form = document.getElementById('ea-form');
+      if (!form) return;
+      var btn = document.getElementById('ea-submit');
+      var status = document.getElementById('ea-status');
+      function setStatus(msg, cls) {
+        status.className = 'ea-status' + (cls ? ' ' + cls : '');
+        status.textContent = msg;
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = {
+          email: (form.email.value || '').trim(),
+          name: (form.name.value || '').trim(),
+          why: (form.why.value || '').trim(),
+          useCase: (form.useCase.value || '').trim(),
+          device: (form.device.value || '').trim(),
+          website: (form.website.value || '').trim(),
+          lang: 'de'
+        };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+          setStatus('Bitte gib eine gültige E-Mail-Adresse ein.', 'err');
+          form.email.focus();
+          return;
+        }
+        if (data.why.length < 5 || data.useCase.length < 5) {
+          setStatus('Bitte beantworte beide Pflichtfragen kurz.', 'err');
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Wird gesendet…';
+        setStatus('', '');
+        fetch('https://api.paila.io/early-access', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok || !body.ok) {
+              throw new Error(body.error || 'request_failed');
+            }
+            setStatus('Danke! Deine Anfrage ist eingegangen – wir melden uns in Kürze per E-Mail an ' + data.email + '.', 'ok');
+            form.reset();
+          });
+        }).catch(function (err) {
+          if (err && err.message === 'rate_limited') {
+            setStatus('Zu viele Anfragen in kurzer Zeit. Bitte versuche es später erneut oder schreib an hello@paila.io.', 'err');
+          } else {
+            setStatus('Senden fehlgeschlagen. Bitte schreib uns direkt an hello@paila.io.', 'err');
+          }
+        }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = 'Early Access anfragen';
+        });
+      });
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"412cc91cdb894a5fa91df6daef38af04"}'></script>
 </body>
 </html>
